@@ -82,9 +82,9 @@ public class EGL10Impl implements EGL10 {
 		int n2 = 0;
 		if (array != null) {
 			for (int i = 0; i < array.length; i += 2) {
-				if (array[i] == 12375) {
+				if (array[i] == EGL10.EGL_WIDTH) {
 					n = array[i + 1];
-				} else if (array[i] == 12374) {
+				} else if (array[i] == EGL10.EGL_HEIGHT) {
 					n2 = array[i + 1];
 				}
 			}
@@ -178,14 +178,14 @@ public class EGL10Impl implements EGL10 {
 	}
 
 	public EGLSurface eglGetCurrentSurface(final int n) {
-		if (n != 12378 && n != 12377) {
+		if (n != EGL10.EGL_READ && n != EGL10.EGL_DRAW) {
 			throw new IllegalArgumentException("readdraw not one of EGL.EGL_READ or EGL.EGL_DRAW");
 		}
 		final EGLContextImpl c;
 		if ((c = (EGLContextImpl) this.eglGetCurrentContext()) == EGL10.EGL_NO_CONTEXT) {
 			return EGL10.EGL_NO_SURFACE;
 		}
-		if (n == 12378) {
+		if (n == EGL10.EGL_READ) {
 			return c.getReadSurface();
 		}
 		return c.getDrawSurface();
@@ -335,7 +335,7 @@ public class EGL10Impl implements EGL10 {
 			return true;
 		}
 		for (int i = 0; i < array.length; i += 2) {
-			if (array[i] == 12344) {
+			if (array[i] == EGL10.EGL_NONE) {
 				return true;
 			}
 		}
