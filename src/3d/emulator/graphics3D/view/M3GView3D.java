@@ -103,9 +103,9 @@ public final class M3GView3D implements PaintListener, Runnable {
 		GL11.glColorMask(true, true, true, true);
 		int clearColor = background != null && !this.xray ? background.getColor() : 0;
 		GL11.glClearColor(G3DUtils.getFloatColor(clearColor, 16), G3DUtils.getFloatColor(clearColor, 8), G3DUtils.getFloatColor(clearColor, 0), G3DUtils.getFloatColor(clearColor, 24));
-		GL11.glClear(16640);
+		GL11.glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		if (background != null && !this.xray) {
-			GL11.glClear(background.isColorClearEnabled() ? 16384 : 0);
+			GL11.glClear(background.isColorClearEnabled() ? GL_COLOR_BUFFER_BIT : 0);
 			this.drawBackgroundImage(background);
 		} else {
 			GL11.glClear(GL_COLOR_BUFFER_BIT);
@@ -114,14 +114,14 @@ public final class M3GView3D implements PaintListener, Runnable {
 
 	private void drawBackgroundImage(Background background) {
 		if (background != null && background.getImage() != null && background.getCropWidth() > 0 && background.getCropHeight() > 0) {
-			GL11.glDisable(2896);
-			GL11.glDisable(2912);
-			int pixelFormat = background.getImage().getFormat() == 99 ? 6407 : 6408;
+			GL11.glDisable(GL_LIGHTING);
+			GL11.glDisable(GL_FOG);
+			int pixelFormat = background.getImage().getFormat() == 99 ? GL_RGB : GL_RGBA;
 			int imageWidth = background.getImage().getWidth();
 			int imageHeight = background.getImage().getHeight();
-			GL11.glMatrixMode(5889);
+			GL11.glMatrixMode(GL_PROJECTION);
 			GL11.glLoadIdentity();
-			GL11.glMatrixMode(5888);
+			GL11.glMatrixMode(GL_MODELVIEW);
 			GL11.glLoadIdentity();
 			float viewWidth = (float) this.viewportWidth;
 			float viewHeight = (float) this.viewportHeight;
@@ -148,10 +148,10 @@ public final class M3GView3D implements PaintListener, Runnable {
 				startY += (float) (tilesY / 2) * tileHeight;
 			}
 
-			GL11.glPixelStorei(3314, imageWidth);
-			GL11.glPixelStorei(3315, 0);
-			GL11.glPixelStorei(3316, 0);
-			GL11.glDepthFunc(519);
+			GL11.glPixelStorei(GL_UNPACK_ROW_LENGTH, imageWidth);
+			GL11.glPixelStorei(GL_UNPACK_SKIP_ROWS, 0);
+			GL11.glPixelStorei(GL_UNPACK_SKIP_PIXELS, 0);
+			GL11.glDepthFunc(GL_ALWAYS);
 			GL11.glDepthMask(false);
 			GL11.glPixelZoom(zoomX, -zoomY);
 			ByteBuffer pixels = memoryBuffers.getImageBuffer(background.getImage()._getImageData());
@@ -160,11 +160,11 @@ public final class M3GView3D implements PaintListener, Runnable {
 				for (int tileX = 0; tileX < tilesX; ++tileX) {
 					GL11.glRasterPos4f(0.0F, 0.0F, 0.0F, 1.0F);
 					GL11.glBitmap(0, 0, 0.0F, 0.0F, startX + (float) tileX * tileWidth, startY - (float) tileY * tileHeight, pixels);
-					GL11.glDrawPixels(imageWidth, imageHeight, pixelFormat, 5121, pixels);
+					GL11.glDrawPixels(imageWidth, imageHeight, pixelFormat, GL_UNSIGNED_BYTE, pixels);
 				}
 			}
 
-			GL11.glPixelStorei(3314, 0);
+			GL11.glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
 		}
 
 	}
@@ -344,35 +344,35 @@ public final class M3GView3D implements PaintListener, Runnable {
 					projection.transpose();
 					modelView.transpose();
 					GL11.glViewport(extendedX, viewportHeight - extendedY - extendedHeight, extendedWidth, extendedHeight);
-					GL11.glMatrixMode(5889);
+					GL11.glMatrixMode(GL_PROJECTION);
 					GL11.glLoadMatrixf(memoryBuffers.getFloatBuffer(((Transform3D) projection.getImpl()).m_matrix));
-					GL11.glMatrixMode(5888);
+					GL11.glMatrixMode(GL_MODELVIEW);
 					GL11.glLoadMatrixf(memoryBuffers.getFloatBuffer(((Transform3D) modelView.getImpl()).m_matrix));
-					GL11.glDisable(2896);
+					GL11.glDisable(GL_LIGHTING);
 					pixels = memoryBuffers.getImageBuffer(sprite.getImage()._getImageData());
 					GL11.glRasterPos4f(0.0F, 0.0F, 0.0F, 1.0F);
-					GL11.glPixelStorei(3314, sprite.getImage().getWidth());
-					GL11.glPixelStorei(3315, clippedCrop[1]);
-					GL11.glPixelStorei(3316, clippedCrop[0]);
+					GL11.glPixelStorei(GL_UNPACK_ROW_LENGTH, sprite.getImage().getWidth());
+					GL11.glPixelStorei(GL_UNPACK_SKIP_ROWS, clippedCrop[1]);
+					GL11.glPixelStorei(GL_UNPACK_SKIP_PIXELS, clippedCrop[0]);
 					GL11.glBitmap(0, 0, 0.0F, 0.0F, rasterOffsetX, rasterOffsetY, pixels);
 					GL11.glPixelZoom(zoomX, -zoomY);
-					pixelFormat = 6407;
+					pixelFormat = GL_RGB;
 					short format;
 					switch (sprite.getImage().getFormat()) {
 						case 96:
-							format = 6406;
+							format = GL_ALPHA;
 							break;
 						case 97:
-							format = 6409;
+							format = GL_LUMINANCE;
 							break;
 						case 98:
-							format = 6410;
+							format = GL_LUMINANCE_ALPHA;
 							break;
 						case 99:
-							format = 6407;
+							format = GL_RGB;
 							break;
 						case 100:
-							format = 6408;
+							format = GL_RGBA;
 							break;
 						default:
 							break label84;
@@ -385,10 +385,10 @@ public final class M3GView3D implements PaintListener, Runnable {
 				GL11.glColor4ub((byte) 255, (byte) 255, (byte) 255, (byte) (255 * alphaFactor));
 				GL11.glDisableClientState(GL_COLOR_ARRAY);
 
-				GL11.glDrawPixels(clippedCrop[2], clippedCrop[3], pixelFormat, 5121, pixels);
-				GL11.glPixelStorei(3314, 0);
-				GL11.glPixelStorei(3315, 0);
-				GL11.glPixelStorei(3316, 0);
+				GL11.glDrawPixels(clippedCrop[2], clippedCrop[3], pixelFormat, GL_UNSIGNED_BYTE, pixels);
+				GL11.glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+				GL11.glPixelStorei(GL_UNPACK_SKIP_ROWS, 0);
+				GL11.glPixelStorei(GL_UNPACK_SKIP_PIXELS, 0);
 			}
 		}
 	}
@@ -1047,24 +1047,24 @@ public final class M3GView3D implements PaintListener, Runnable {
 		this.setupViewport();
 		this.setupDepth();
 		setupCamera();
-		GL11.glPolygonMode(1032, 6914);
-		GL11.glDisable(2884);
-		GL11.glShadeModel(7425);
-		GL11.glFrontFace(2305);
-		GL11.glEnable(2929);
-		GL11.glDepthFunc(519);
-		GL11.glDisable(3008);
-		GL11.glDisable(3042);
+		GL11.glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+		GL11.glDisable(GL_CULL_FACE);
+		GL11.glShadeModel(GL_SMOOTH);
+		GL11.glFrontFace(GL_CCW);
+		GL11.glEnable(GL_DEPTH_TEST);
+		GL11.glDepthFunc(GL_ALWAYS);
+		GL11.glDisable(GL_ALPHA_TEST);
+		GL11.glDisable(GL_BLEND);
 		GL11.glDisable('\u8037');
-		GL11.glDisable(2896);
-		GL11.glDisable(2912);
+		GL11.glDisable(GL_LIGHTING);
+		GL11.glDisable(GL_FOG);
 		GL11.glColor4ub((byte) 70, (byte) 121, (byte) -80, (byte) -1);
 		GL11.glDisableClientState('\u8076');
 		GL11.glDisableClientState('\u8075');
 		float halfExtent = cellSize * 5.0F;
 		boolean filled = true;
-		GL11.glMatrixMode(5888);
-		GL11.glBegin(7);
+		GL11.glMatrixMode(GL_MODELVIEW);
+		GL11.glBegin(GL_QUADS);
 		float next = -halfExtent;
 
 		while (true) {
@@ -1101,26 +1101,26 @@ public final class M3GView3D implements PaintListener, Runnable {
 		this.setupViewport();
 		this.setupDepth();
 		setupCamera();
-		GL11.glPolygonMode(1032, 6914);
-		GL11.glDisable(2884);
-		GL11.glShadeModel(7425);
-		GL11.glFrontFace(2305);
-		GL11.glEnable(2929);
-		GL11.glDepthFunc(519);
-		GL11.glDisable(3008);
-		GL11.glDisable(3042);
+		GL11.glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+		GL11.glDisable(GL_CULL_FACE);
+		GL11.glShadeModel(GL_SMOOTH);
+		GL11.glFrontFace(GL_CCW);
+		GL11.glEnable(GL_DEPTH_TEST);
+		GL11.glDepthFunc(GL_ALWAYS);
+		GL11.glDisable(GL_ALPHA_TEST);
+		GL11.glDisable(GL_BLEND);
 		GL11.glDisable('\u8037');
-		GL11.glDisable(2896);
-		GL11.glDisable(2912);
+		GL11.glDisable(GL_LIGHTING);
+		GL11.glDisable(GL_FOG);
 		GL11.glDisableClientState('\u8076');
 		GL11.glDisableClientState('\u8075');
-		GL11.glMatrixMode(5888);
+		GL11.glMatrixMode(GL_MODELVIEW);
 		GL11.glColor4ub((byte) -1, (byte) 0, (byte) 0, (byte) -1);
-		GL11.glBegin(1);
+		GL11.glBegin(GL_LINES);
 		GL11.glVertex3f(0.0F, 0.0F, 0.0F);
 		GL11.glVertex3f(1.0F, 0.0F, 0.0F);
 		GL11.glEnd();
-		GL11.glBegin(6);
+		GL11.glBegin(GL_TRIANGLE_FAN);
 		GL11.glVertex3f(1.3F, 0.0F, 0.0F);
 		GL11.glVertex3f(1.0F, 0.1F, 0.1F);
 		GL11.glVertex3f(1.0F, -0.1F, 0.1F);
@@ -1129,11 +1129,11 @@ public final class M3GView3D implements PaintListener, Runnable {
 		GL11.glVertex3f(1.0F, 0.1F, 0.1F);
 		GL11.glEnd();
 		GL11.glColor4ub((byte) 0, (byte) -1, (byte) 0, (byte) -1);
-		GL11.glBegin(1);
+		GL11.glBegin(GL_LINES);
 		GL11.glVertex3f(0.0F, 0.0F, 0.0F);
 		GL11.glVertex3f(0.0F, 1.0F, 0.0F);
 		GL11.glEnd();
-		GL11.glBegin(6);
+		GL11.glBegin(GL_TRIANGLE_FAN);
 		GL11.glVertex3f(0.0F, 1.3F, 0.0F);
 		GL11.glVertex3f(0.1F, 1.0F, 0.1F);
 		GL11.glVertex3f(-0.1F, 1.0F, 0.1F);
@@ -1142,11 +1142,11 @@ public final class M3GView3D implements PaintListener, Runnable {
 		GL11.glVertex3f(0.1F, 1.0F, 0.1F);
 		GL11.glEnd();
 		GL11.glColor4ub((byte) 0, (byte) 0, (byte) -1, (byte) -1);
-		GL11.glBegin(1);
+		GL11.glBegin(GL_LINES);
 		GL11.glVertex3f(0.0F, 0.0F, 0.0F);
 		GL11.glVertex3f(0.0F, 0.0F, 1.0F);
 		GL11.glEnd();
-		GL11.glBegin(6);
+		GL11.glBegin(GL_TRIANGLE_FAN);
 		GL11.glVertex3f(0.0F, 0.0F, 1.3F);
 		GL11.glVertex3f(0.1F, 0.1F, 1.0F);
 		GL11.glVertex3f(-0.1F, 0.1F, 1.0F);

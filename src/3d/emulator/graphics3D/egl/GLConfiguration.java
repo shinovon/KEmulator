@@ -1,5 +1,10 @@
 package emulator.graphics3D.egl;
 
+import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.khronos.opengles.GL11;
+import javax.microedition.khronos.opengles.GL11Ext;
+import javax.microedition.khronos.opengles.GL11ExtensionPack;
+
 public final class GLConfiguration {
 	public static boolean OES_draw_texture;
 	public static boolean OES_matrix_pallete;
@@ -15,125 +20,125 @@ public final class GLConfiguration {
 
 	public static int method768(final int n) {
 		switch (n) {
-			case 2833:
-			case 2849:
-			case 2884:
-			case 2886:
-			case 2898:
-			case 2900:
-			case 2914:
-			case 2915:
-			case 2916:
-			case 2917:
-			case 2930:
-			case 2931:
-			case 2932:
-			case 2961:
-			case 2962:
-			case 2963:
-			case 2964:
-			case 2965:
-			case 2966:
-			case 2967:
-			case 2968:
-			case 2976:
-			case 2979:
-			case 2980:
-			case 2981:
-			case 3009:
-			case 3010:
-			case 3040:
-			case 3041:
-			case 3056:
-			case 3152:
-			case 3153:
-			case 3154:
-			case 3156:
-			case 3317:
-			case 3333:
-			case 3377:
-			case 3378:
-			case 3379:
-			case 3382:
-			case 3384:
-			case 3385:
-			case 3408:
-			case 3410:
-			case 3411:
-			case 3412:
-			case 3413:
-			case 3414:
-			case 3415:
-			case 10752:
-			case 32777:
-			case 32824:
-			case 32873:
-			case 32890:
-			case 32891:
-			case 32892:
-			case 32894:
-			case 32895:
-			case 32897:
-			case 32898:
-			case 32899:
-			case 32904:
-			case 32905:
-			case 32906:
-			case 32968:
-			case 32969:
-			case 32970:
-			case 32971:
-			case 33000:
-			case 33001:
-			case 34018:
-			case 34076:
-			case 34466:
-			case 34468:
-			case 34473:
-			case 34474:
-			case 34475:
-			case 34877:
-			case 34882:
-			case 34886:
-			case 34888:
-			case 34966:
-			case 34967:
-			case 34968:
-			case 34970:
-			case 34974:
-			case 35210:
-			case 35211:
-			case 35738:
-			case 35739:
-			case 35742:
-			case 35743: {
+			case GL11.GL_POINT_SIZE:
+			case GL11.GL_LINE_WIDTH:
+			case GL10.GL_CULL_FACE:
+			case GL11.GL_FRONT_FACE:
+			case GL10.GL_LIGHT_MODEL_TWO_SIDE:
+			case GL11.GL_SHADE_MODEL:
+			case GL10.GL_FOG_DENSITY:
+			case GL10.GL_FOG_START:
+			case GL10.GL_FOG_END:
+			case GL10.GL_FOG_MODE:
+			case GL11.GL_DEPTH_WRITEMASK:
+			case GL11.GL_DEPTH_CLEAR_VALUE:
+			case GL11.GL_DEPTH_FUNC:
+			case GL11.GL_STENCIL_CLEAR_VALUE:
+			case GL11.GL_STENCIL_FUNC:
+			case GL11.GL_STENCIL_VALUE_MASK:
+			case GL11.GL_STENCIL_FAIL:
+			case GL11.GL_STENCIL_PASS_DEPTH_FAIL:
+			case GL11.GL_STENCIL_PASS_DEPTH_PASS:
+			case GL11.GL_STENCIL_REF:
+			case GL11.GL_STENCIL_WRITEMASK:
+			case GL11.GL_MATRIX_MODE:
+			case GL11.GL_MODELVIEW_STACK_DEPTH:
+			case GL11.GL_PROJECTION_STACK_DEPTH:
+			case GL11.GL_TEXTURE_STACK_DEPTH:
+			case GL11.GL_ALPHA_TEST_FUNC:
+			case GL11.GL_ALPHA_TEST_REF:
+			case GL11.GL_BLEND_DST:
+			case GL11.GL_BLEND_SRC:
+			case GL11.GL_LOGIC_OP_MODE:
+			case GL10.GL_PERSPECTIVE_CORRECTION_HINT:
+			case GL10.GL_POINT_SMOOTH_HINT:
+			case GL10.GL_LINE_SMOOTH_HINT:
+			case GL10.GL_FOG_HINT:
+			case GL10.GL_UNPACK_ALIGNMENT:
+			case GL10.GL_PACK_ALIGNMENT:
+			case GL10.GL_MAX_LIGHTS:
+			case GL11.GL_MAX_CLIP_PLANES:
+			case GL10.GL_MAX_TEXTURE_SIZE:
+			case GL10.GL_MAX_MODELVIEW_STACK_DEPTH:
+			case GL10.GL_MAX_PROJECTION_STACK_DEPTH:
+			case GL10.GL_MAX_TEXTURE_STACK_DEPTH:
+			case GL10.GL_SUBPIXEL_BITS:
+			case GL10.GL_RED_BITS:
+			case GL10.GL_GREEN_BITS:
+			case GL10.GL_BLUE_BITS:
+			case GL10.GL_ALPHA_BITS:
+			case GL10.GL_DEPTH_BITS:
+			case GL10.GL_STENCIL_BITS:
+			case GL11.GL_POLYGON_OFFSET_UNITS:
+			case GL11ExtensionPack.GL_BLEND_EQUATION:
+			case GL11.GL_POLYGON_OFFSET_FACTOR:
+			case GL11.GL_TEXTURE_BINDING_2D:
+			case GL11.GL_VERTEX_ARRAY_SIZE:
+			case GL11.GL_VERTEX_ARRAY_TYPE:
+			case GL11.GL_VERTEX_ARRAY_STRIDE:
+			case GL11.GL_NORMAL_ARRAY_TYPE:
+			case GL11.GL_NORMAL_ARRAY_STRIDE:
+			case GL11.GL_COLOR_ARRAY_SIZE:
+			case GL11.GL_COLOR_ARRAY_TYPE:
+			case GL11.GL_COLOR_ARRAY_STRIDE:
+			case GL11.GL_TEXTURE_COORD_ARRAY_SIZE:
+			case GL11.GL_TEXTURE_COORD_ARRAY_TYPE:
+			case GL11.GL_TEXTURE_COORD_ARRAY_STRIDE:
+			case GL11ExtensionPack.GL_BLEND_DST_RGB:
+			case GL11ExtensionPack.GL_BLEND_SRC_RGB:
+			case GL11ExtensionPack.GL_BLEND_DST_ALPHA:
+			case GL11ExtensionPack.GL_BLEND_SRC_ALPHA:
+			case GL10.GL_MAX_ELEMENTS_VERTICES:
+			case GL10.GL_MAX_ELEMENTS_INDICES:
+			case GL10.GL_MAX_TEXTURE_UNITS:
+			case GL11ExtensionPack.GL_MAX_CUBE_MAP_TEXTURE_SIZE:
+			case GL10.GL_NUM_COMPRESSED_TEXTURE_FORMATS:
+			case GL11Ext.GL_MAX_VERTEX_UNITS_OES:
+			case GL11Ext.GL_WEIGHT_ARRAY_TYPE_OES:
+			case GL11Ext.GL_WEIGHT_ARRAY_STRIDE_OES:
+			case GL11Ext.GL_WEIGHT_ARRAY_SIZE_OES:
+			case GL11ExtensionPack.GL_BLEND_EQUATION_ALPHA:
+			case GL11Ext.GL_MAX_PALETTE_MATRICES_OES:
+			case GL11Ext.GL_MATRIX_INDEX_ARRAY_SIZE_OES:
+			case GL11Ext.GL_MATRIX_INDEX_ARRAY_STRIDE_OES:
+			case GL11.GL_VERTEX_ARRAY_BUFFER_BINDING:
+			case GL11.GL_NORMAL_ARRAY_BUFFER_BINDING:
+			case GL11.GL_COLOR_ARRAY_BUFFER_BINDING:
+			case GL11.GL_TEXTURE_COORD_ARRAY_BUFFER_BINDING:
+			case GL11Ext.GL_WEIGHT_ARRAY_BUFFER_BINDING_OES:
+			case GL11.GL_POINT_SIZE_ARRAY_TYPE_OES:
+			case GL11.GL_POINT_SIZE_ARRAY_STRIDE_OES:
+			case GL10.GL_IMPLEMENTATION_COLOR_READ_TYPE_OES:
+			case GL10.GL_IMPLEMENTATION_COLOR_READ_FORMAT_OES:
+			case GL11Ext.GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES:
+			case GL11.GL_POINT_SIZE_ARRAY_BUFFER_BINDING_OES: {
 				return 1;
 			}
-			case 2834:
-			case 2850:
-			case 2928:
-			case 3386:
-			case 33901:
-			case 33902: {
+			case GL10.GL_SMOOTH_POINT_SIZE_RANGE:
+			case GL10.GL_SMOOTH_LINE_WIDTH_RANGE:
+			case GL11.GL_DEPTH_RANGE:
+			case GL10.GL_MAX_VIEWPORT_DIMS:
+			case GL10.GL_ALIASED_POINT_SIZE_RANGE:
+			case GL10.GL_ALIASED_LINE_WIDTH_RANGE: {
 				return 2;
 			}
-			case 2899:
-			case 2918:
-			case 2978:
-			case 3088:
-			case 3106:
-			case 3107: {
+			case GL10.GL_LIGHT_MODEL_AMBIENT:
+			case GL10.GL_FOG_COLOR:
+			case GL11.GL_VIEWPORT:
+			case GL11.GL_SCISSOR_BOX:
+			case GL11.GL_COLOR_CLEAR_VALUE:
+			case GL11.GL_COLOR_WRITEMASK: {
 				return 4;
 			}
-			case 34467: {
+			case GL10.GL_COMPRESSED_TEXTURE_FORMATS: {
 				return 10;
 			}
-			case 2982:
-			case 2983:
-			case 2984:
-			case 35213:
-			case 35214:
-			case 35215: {
+			case GL11.GL_MODELVIEW_MATRIX:
+			case GL11.GL_PROJECTION_MATRIX:
+			case GL11.GL_TEXTURE_MATRIX:
+			case GL11.GL_MODELVIEW_MATRIX_FLOAT_AS_INT_BITS_OES:
+			case GL11.GL_PROJECTION_MATRIX_FLOAT_AS_INT_BITS_OES:
+			case GL11.GL_TEXTURE_MATRIX_FLOAT_AS_INT_BITS_OES: {
 				return 16;
 			}
 			default: {
@@ -149,21 +154,21 @@ public final class GLConfiguration {
 
 	public static int method770(final int n) {
 		switch (n) {
-			case 4613:
-			case 4614:
-			case 4615:
-			case 4616:
-			case 4617: {
+			case GL10.GL_SPOT_EXPONENT:
+			case GL10.GL_SPOT_CUTOFF:
+			case GL10.GL_CONSTANT_ATTENUATION:
+			case GL10.GL_LINEAR_ATTENUATION:
+			case GL10.GL_QUADRATIC_ATTENUATION: {
 				return 1;
 			}
-			case 4612: {
+			case GL10.GL_SPOT_DIRECTION: {
 				return 3;
 			}
-			case 4608:
-			case 4609:
-			case 4610:
-			case 4611:
-			case 5632: {
+			case GL10.GL_AMBIENT:
+			case GL10.GL_DIFFUSE:
+			case GL10.GL_SPECULAR:
+			case GL10.GL_POSITION:
+			case GL10.GL_EMISSION: {
 				return 4;
 			}
 			default: {
@@ -175,10 +180,10 @@ public final class GLConfiguration {
 
 	public static int method772(final int n) {
 		switch (n) {
-			case 2899: {
+			case GL10.GL_LIGHT_MODEL_AMBIENT: {
 				return 4;
 			}
-			case 2898: {
+			case GL10.GL_LIGHT_MODEL_TWO_SIDE: {
 				return 1;
 			}
 			default: {
@@ -190,13 +195,13 @@ public final class GLConfiguration {
 
 	public static int method773(final int n) {
 		switch (n) {
-			case 4608:
-			case 4609:
-			case 4610:
-			case 5632: {
+			case GL10.GL_AMBIENT:
+			case GL10.GL_DIFFUSE:
+			case GL10.GL_SPECULAR:
+			case GL10.GL_EMISSION: {
 				return 4;
 			}
-			case 5633: {
+			case GL10.GL_SHININESS: {
 				return 1;
 			}
 			default: {
@@ -207,7 +212,7 @@ public final class GLConfiguration {
 	}
 
 	public static int method774(final int n) {
-		if (n == 33065) {
+		if (n == GL11.GL_POINT_DISTANCE_ATTENUATION) {
 			return 3;
 		}
 		return 1;
@@ -215,13 +220,13 @@ public final class GLConfiguration {
 
 	public static int method775(final int n) {
 		switch (n) {
-			case 8704:
-			case 34161:
-			case 34162:
-			case 34914: {
+			case GL10.GL_TEXTURE_ENV_MODE:
+			case GL11.GL_COMBINE_RGB:
+			case GL11.GL_COMBINE_ALPHA:
+			case GL11.GL_COORD_REPLACE_OES: {
 				return 1;
 			}
-			case 8705: {
+			case GL10.GL_TEXTURE_ENV_COLOR: {
 				return 4;
 			}
 			default: {
@@ -237,14 +242,14 @@ public final class GLConfiguration {
 
 	public static int method776(final int n) {
 		switch (n) {
-			case 10240:
-			case 10241:
-			case 10242:
-			case 10243:
-			case 33169: {
+			case GL10.GL_TEXTURE_MAG_FILTER:
+			case GL10.GL_TEXTURE_MIN_FILTER:
+			case GL10.GL_TEXTURE_WRAP_S:
+			case GL10.GL_TEXTURE_WRAP_T:
+			case GL11.GL_GENERATE_MIPMAP: {
 				return 1;
 			}
-			case 35741: {
+			case GL11Ext.GL_TEXTURE_CROP_RECT_OES: {
 				return 4;
 			}
 			default: {

@@ -260,7 +260,7 @@ public class EGL10Impl implements EGL10 {
 			GL10Impl.readSurfaceThread.put(c2, read);
 			GL10Impl.threadToContext.put(currentThread, context);
 			EGL10Impl.g3d.bindTarget(c2.method762().method784(), true);
-//			EGL10Impl.g3d.async(() -> GL11.glEnable(2884));
+//			EGL10Impl.g3d.async(() -> GL11.glEnable(GL11.GL_CULL_FACE));
 		}
 		return true;
 	}
@@ -312,14 +312,14 @@ public class EGL10Impl implements EGL10 {
 			EGL10Impl.g3d.sync(() -> {
 				EGL10Impl.g3d.clearBackgound(background);
 				if (GL10Impl.aBoolean1355) {
-					GL11.glEnable(2896);
+					GL11.glEnable(GL11.GL_LIGHTING);
 				} else {
-					GL11.glDisable(2896);
+					GL11.glDisable(GL11.GL_LIGHTING);
 				}
 				if (GL10Impl.aBoolean1358) {
-					GL11.glEnable(2912);
+					GL11.glEnable(GL11.GL_FOG);
 				} else {
-					GL11.glDisable(2912);
+					GL11.glDisable(GL11.GL_FOG);
 				}
 				GL11.glMatrixMode(GL10Impl.anInt1354);
 			});

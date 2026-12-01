@@ -169,9 +169,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glDisable(final int n) {
-		if (n == 2896) {
+		if (n == GL11.GL_LIGHTING) {
 			GL10Impl.aBoolean1355 = true;
-		} else if (n == 2912) {
+		} else if (n == GL11.GL_FOG) {
 			GL10Impl.aBoolean1358 = true;
 		}
 		EGL10Impl.g3d.async(() -> GL11.glDisable(n));
@@ -190,9 +190,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glEnable(final int n) {
-		if (n == 2896) {
+		if (n == GL11.GL_LIGHTING) {
 			GL10Impl.aBoolean1355 = true;
-		} else if (n == 2912) {
+		} else if (n == GL11.GL_FOG) {
 			GL10Impl.aBoolean1358 = true;
 		}
 		EGL10Impl.g3d.async(() -> GL11.glEnable(n));

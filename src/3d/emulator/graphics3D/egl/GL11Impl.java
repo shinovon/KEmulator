@@ -13,10 +13,6 @@ import java.nio.*;
  * GL11
  */
 public final class GL11Impl extends GL10Impl implements javax.microedition.khronos.opengles.GL11, GL11Ext, GL11ExtensionPack {
-	private static final int OES_MATRIX_PALETTE = 34880;
-	private static final int OES_MATRIX_INDEX_ARRAY = 34884;
-	private static final int OES_WEIGHT_ARRAY = 34477;
-
 	private boolean oesMatrixPaletteEnabled = false;
 	private boolean oesMatrixIndexArrayEnabled = false;
 	private boolean oesWeightArrayEnabled = false;
@@ -1168,24 +1164,24 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public synchronized void glDisable(final int n) {
-		if (n == OES_MATRIX_PALETTE) {
+		if (n == GL11Ext.GL_MATRIX_PALETTE_OES) {
 			this.oesMatrixPaletteEnabled = false;
 			return;
 		}
-		if (n == 2896) { // GL_LIGHTING
+		if (n == GL11.GL_LIGHTING) {
 			GL10Impl.aBoolean1355 = true;
-		} else if (n == 2912) { // GL_FOG
+		} else if (n == GL11.GL_FOG) {
 			GL10Impl.aBoolean1358 = true;
 		}
 		EGL10Impl.g3d.async(() -> GL11.glDisable(n));
 	}
 
 	public synchronized void glDisableClientState(final int n) {
-		if (n == OES_MATRIX_INDEX_ARRAY) {
+		if (n == GL11Ext.GL_MATRIX_INDEX_ARRAY_OES) {
 			this.oesMatrixIndexArrayEnabled = false;
 			return;
 		}
-		if (n == OES_WEIGHT_ARRAY) {
+		if (n == GL11Ext.GL_WEIGHT_ARRAY_OES) {
 			this.oesWeightArrayEnabled = false;
 			return;
 		}
@@ -1196,24 +1192,24 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public synchronized void glEnable(final int n) {
-		if (n == OES_MATRIX_PALETTE) {
+		if (n == GL11Ext.GL_MATRIX_PALETTE_OES) {
 			this.oesMatrixPaletteEnabled = true;
 			return;
 		}
-		if (n == 2896) { // GL_LIGHTING
+		if (n == GL11.GL_LIGHTING) {
 			GL10Impl.aBoolean1355 = true;
-		} else if (n == 2912) { // GL_FOG
+		} else if (n == GL11.GL_FOG) {
 			GL10Impl.aBoolean1358 = true;
 		}
 		EGL10Impl.g3d.async(() -> GL11.glEnable(n));
 	}
 
 	public synchronized void glEnableClientState(final int n) {
-		if (n == OES_MATRIX_INDEX_ARRAY) {
+		if (n == GL11Ext.GL_MATRIX_INDEX_ARRAY_OES) {
 			this.oesMatrixIndexArrayEnabled = true;
 			return;
 		}
-		if (n == OES_WEIGHT_ARRAY) {
+		if (n == GL11Ext.GL_WEIGHT_ARRAY_OES) {
 			this.oesWeightArrayEnabled = true;
 			return;
 		}
