@@ -18,7 +18,7 @@ public final class GLConfiguration {
 		super();
 	}
 
-	public static int method768(final int n) {
+	public static int getStateParameterCount(final int n) {
 		switch (n) {
 			case GL11.GL_POINT_SIZE:
 			case GL11.GL_LINE_WIDTH:
@@ -148,11 +148,11 @@ public final class GLConfiguration {
 		}
 	}
 
-	public static int method769() {
+	public static int getBufferParameterCount() {
 		return 1;
 	}
 
-	public static int method770(final int n) {
+	public static int getLightParameterCount(final int n) {
 		switch (n) {
 			case GL10.GL_SPOT_EXPONENT:
 			case GL10.GL_SPOT_CUTOFF:
@@ -178,7 +178,7 @@ public final class GLConfiguration {
 		}
 	}
 
-	public static int method772(final int n) {
+	public static int getLightModelParameterCount(final int n) {
 		switch (n) {
 			case GL10.GL_LIGHT_MODEL_AMBIENT: {
 				return 4;
@@ -193,7 +193,7 @@ public final class GLConfiguration {
 		}
 	}
 
-	public static int method773(final int n) {
+	public static int getMaterialParameterCount(final int n) {
 		switch (n) {
 			case GL10.GL_AMBIENT:
 			case GL10.GL_DIFFUSE:
@@ -211,14 +211,14 @@ public final class GLConfiguration {
 		}
 	}
 
-	public static int method774(final int n) {
+	public static int getPointParameterCount(final int n) {
 		if (n == GL11.GL_POINT_DISTANCE_ATTENUATION) {
 			return 3;
 		}
 		return 1;
 	}
 
-	public static int method775(final int n) {
+	public static int getTexEnvParameterCount(final int n) {
 		switch (n) {
 			case GL10.GL_TEXTURE_ENV_MODE:
 			case GL11.GL_COMBINE_RGB:
@@ -236,11 +236,11 @@ public final class GLConfiguration {
 		}
 	}
 
-	public static int method771() {
+	public static int getTexGenParameterCount() {
 		return 1;
 	}
 
-	public static int method776(final int n) {
+	public static int getTexParameterCount(final int n) {
 		switch (n) {
 			case GL10.GL_TEXTURE_MAG_FILTER:
 			case GL10.GL_TEXTURE_MIN_FILTER:

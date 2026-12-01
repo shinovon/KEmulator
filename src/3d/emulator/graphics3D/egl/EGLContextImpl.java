@@ -8,22 +8,22 @@ import java.util.Hashtable;
  * EGLContext
  */
 public final class EGLContextImpl extends EGLContext {
-	private static Hashtable aHashtable1319;
+	private static Hashtable contextsById;
 	private GL gl;
 	private EGLDisplayImpl display;
-	private EGLSurfaceImpl ana1322;
-	private EGLSurfaceImpl ana1324;
-	private boolean aBoolean1323;
+	private EGLSurfaceImpl drawSurface;
+	private EGLSurfaceImpl readSurface;
+	private boolean destroyOnUnbind;
 
 	private EGLContextImpl(final int n) {
 		super();
 		this.gl = null;
 		this.display = null;
-		this.ana1322 = null;
-		this.ana1324 = null;
-		this.aBoolean1323 = false;
-		synchronized (EGLContextImpl.aHashtable1319) {
-			EGLContextImpl.aHashtable1319.put(new Integer(n), this);
+		this.drawSurface = null;
+		this.readSurface = null;
+		this.destroyOnUnbind = false;
+		synchronized (EGLContextImpl.contextsById) {
+			EGLContextImpl.contextsById.put(new Integer(n), this);
 		}
 	}
 
@@ -31,34 +31,34 @@ public final class EGLContextImpl extends EGLContext {
 		return this.display;
 	}
 
-	public final void setDisplay(final EGLDisplayImpl ag1321) {
-		this.display = ag1321;
+	public final void setDisplay(final EGLDisplayImpl display) {
+		this.display = display;
 	}
 
-	public final EGLSurfaceImpl method762() {
-		return this.ana1322;
+	public final EGLSurfaceImpl getDrawSurface() {
+		return this.drawSurface;
 	}
 
-	public final void method763(final EGLSurfaceImpl ana1322) {
-		this.ana1322 = ana1322;
+	public final void setDrawSurface(final EGLSurfaceImpl drawSurface) {
+		this.drawSurface = drawSurface;
 	}
 
-	public final EGLSurfaceImpl method766() {
-		return this.ana1324;
+	public final EGLSurfaceImpl getReadSurface() {
+		return this.readSurface;
 	}
 
-	public final void method767(final EGLSurfaceImpl ana1324) {
-		this.ana1324 = ana1324;
+	public final void setReadSurface(final EGLSurfaceImpl readSurface) {
+		this.readSurface = readSurface;
 	}
 
-	public final boolean method764() {
-		return this.aBoolean1323;
+	public final boolean shouldDestroyOnUnbind() {
+		return this.destroyOnUnbind;
 	}
 
-	public static EGLContextImpl method765(final int n) {
-		synchronized (EGLContextImpl.aHashtable1319) {
+	public static EGLContextImpl getOrCreate(final int n) {
+		synchronized (EGLContextImpl.contextsById) {
 			final EGLContextImpl value;
-			if ((value = (EGLContextImpl) EGLContextImpl.aHashtable1319.get(new Integer(n))) == null) {
+			if ((value = (EGLContextImpl) EGLContextImpl.contextsById.get(new Integer(n))) == null) {
 				return new EGLContextImpl(n);
 			}
 			return value;
@@ -75,6 +75,6 @@ public final class EGLContextImpl extends EGLContext {
 	}
 
 	static {
-		EGLContextImpl.aHashtable1319 = new Hashtable();
+		EGLContextImpl.contextsById = new Hashtable();
 	}
 }

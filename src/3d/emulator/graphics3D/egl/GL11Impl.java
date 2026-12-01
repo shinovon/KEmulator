@@ -126,7 +126,7 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 
 	public final synchronized void glGetBufferParameteriv(final int n, final int n2, final int[] array, final int n3) {
 		final IntBuffer intBuffer;
-		(intBuffer = BufferUtils.createIntBuffer(n2)).put(array, n3, GLConfiguration.method769());
+		(intBuffer = BufferUtils.createIntBuffer(n2)).put(array, n3, GLConfiguration.getBufferParameterCount());
 		intBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL15.glGetBufferParameteriv(n, n2, intBuffer));
 	}
@@ -264,46 +264,46 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public final synchronized void glGetFixedv(final int n, final int[] array, final int n2) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(16);
 		EGL10Impl.g3d.sync(() -> GL11.glGetFloatv(n, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n2 + i] = (int) (floatBuffer.get(i) * 65536.0f);
 		}
 	}
 
 	public final synchronized void glGetFixedv(final int n, final IntBuffer intBuffer) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(16);
 		EGL10Impl.g3d.sync(() -> GL11.glGetFloatv(n, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			intBuffer.put((int) (floatBuffer.get(i) * 65536.0f));
 		}
 	}
 
 	public final synchronized void glGetFloatv(final int n, final float[] array, final int n2) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(16);
 		EGL10Impl.g3d.sync(() -> GL11.glGetFloatv(n, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n2 + i] = floatBuffer.get(i);
 		}
 	}
 
 	public final synchronized void glGetFloatv(final int n, final FloatBuffer floatBuffer) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final FloatBuffer floatBuffer2 = BufferUtils.createFloatBuffer(16);
 		EGL10Impl.g3d.sync(() -> GL11.glGetFloatv(n, floatBuffer2));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(floatBuffer2.get(i));
 		}
 	}
 
 	public final synchronized void glGetLightfv(final int n, final int n2, final float[] array, final int n3) {
-		final int method768;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768 = GLConfiguration.method768(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getStateParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetLightfv(n, n2, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n3 + i] = floatBuffer.get(i);
 		}
 	}
@@ -313,28 +313,28 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public final synchronized void glGetLightxv(final int n, final int n2, final int[] array, final int n3) {
-		final int method768;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768 = GLConfiguration.method768(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getStateParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetLightfv(n, n2, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n3 + i] = (int) (floatBuffer.get(i) * 65536.0f);
 		}
 	}
 
 	public final synchronized void glGetLightxv(final int n, final int n2, final IntBuffer intBuffer) {
-		final int method768;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768 = GLConfiguration.method768(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getStateParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetLightfv(n, n2, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			intBuffer.put((int) (floatBuffer.get(i) * 65536.0f));
 		}
 	}
 
 	public final synchronized void glGetMaterialfv(final int n, final int n2, final float[] array, final int n3) {
-		final int method768;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768 = GLConfiguration.method768(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getStateParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetMaterialfv(n, n2, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n3 + i] = floatBuffer.get(i);
 		}
 	}
@@ -344,19 +344,19 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public final synchronized void glGetMaterialxv(final int n, final int n2, final int[] array, final int n3) {
-		final int method768;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768 = GLConfiguration.method768(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getStateParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetMaterialfv(n, n2, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n3 + i] = (int) (floatBuffer.get(i) * 65536.0f);
 		}
 	}
 
 	public final synchronized void glGetMaterialxv(final int n, final int n2, final IntBuffer intBuffer) {
-		final int method768;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768 = GLConfiguration.method768(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getStateParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetMaterialfv(n, n2, floatBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			intBuffer.put((int) (floatBuffer.get(i) * 65536.0f));
 		}
 	}
@@ -372,10 +372,10 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public final synchronized void glGetTexEnvfv(final int n, final int n2, final float[] array, final int n3) {
-		final int method775;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexEnvfv(n, n2, floatBuffer));
-		floatBuffer.get(array, n3, method775);
+		floatBuffer.get(array, n3, parameterCount);
 	}
 
 	public final synchronized void glGetTexEnvfv(final int n, final int n2, final FloatBuffer floatBuffer) {
@@ -383,10 +383,10 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public final synchronized void glGetTexEnviv(final int n, final int n2, final int[] array, final int n3) {
-		final int method775;
-		final IntBuffer intBuffer = BufferUtils.createIntBuffer(method775 = GLConfiguration.method775(n2));
+		final int parameterCount;
+		final IntBuffer intBuffer = BufferUtils.createIntBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexEnviv(n, n2, intBuffer));
-		intBuffer.get(array, n3, method775);
+		intBuffer.get(array, n3, parameterCount);
 	}
 
 	public final synchronized void glGetTexEnviv(final int n, final int n2, final IntBuffer intBuffer) {
@@ -394,28 +394,28 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public final synchronized void glGetTexEnvxv(final int n, final int n2, final int[] array, final int n3) {
-		final int method775;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexEnvfv(n, n2, floatBuffer));
-		for (int i = 0; i < method775; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n3 + i] = (int) (floatBuffer.get(i) * 65536.0f);
 		}
 	}
 
 	public final synchronized void glGetTexEnvxv(final int n, final int n2, final IntBuffer intBuffer) {
-		final int method775;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexEnvfv(n, n2, floatBuffer));
-		for (int i = 0; i < method775; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			intBuffer.put((int) (floatBuffer.get(i) * 65536.0f));
 		}
 	}
 
 	public final synchronized void glGetTexParameterfv(final int n, final int n2, final float[] array, final int n3) {
-		final int method775;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexParameterfv(n, n2, floatBuffer));
-		floatBuffer.get(array, n3, method775);
+		floatBuffer.get(array, n3, parameterCount);
 	}
 
 	public final synchronized void glGetTexParameterfv(final int n, final int n2, final FloatBuffer floatBuffer) {
@@ -423,10 +423,10 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public final synchronized void glGetTexParameteriv(final int n, final int n2, final int[] array, final int n3) {
-		final int method775;
-		final IntBuffer intBuffer = BufferUtils.createIntBuffer(method775 = GLConfiguration.method775(n2));
+		final int parameterCount;
+		final IntBuffer intBuffer = BufferUtils.createIntBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexParameteriv(n, n2, intBuffer));
-		intBuffer.get(array, n3, method775);
+		intBuffer.get(array, n3, parameterCount);
 	}
 
 	public final synchronized void glGetTexParameteriv(final int n, final int n2, final IntBuffer intBuffer) {
@@ -434,19 +434,19 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 	}
 
 	public final synchronized void glGetTexParameterxv(final int n, final int n2, final int[] array, final int n3) {
-		final int method775;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexParameterfv(n, n2, floatBuffer));
-		for (int i = 0; i < method775; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n3 + i] = (int) (floatBuffer.get(i) * 65536.0f);
 		}
 	}
 
 	public final synchronized void glGetTexParameterxv(final int n, final int n2, final IntBuffer intBuffer) {
-		final int method775;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2));
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexParameterfv(n, n2, floatBuffer));
-		for (int i = 0; i < method775; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			intBuffer.put((int) (floatBuffer.get(i) * 65536.0f));
 		}
 	}
@@ -599,9 +599,9 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 
 	public final synchronized void glTexGenfv(final int n, final int n2, final float[] array, final int n3) {
 		checkTextureCubeMapExt();
-		final int method771;
+		final int parameterCount;
 		final FloatBuffer floatBuffer;
-		(floatBuffer = BufferUtils.createFloatBuffer(method771 = GLConfiguration.method771())).put(array, n3, method771);
+		(floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexGenParameterCount())).put(array, n3, parameterCount);
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glTexGenfv(n, n2, floatBuffer));
 	}
@@ -613,9 +613,9 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 
 	public final synchronized void glTexGeniv(final int n, final int n2, final int[] array, final int n3) {
 		checkTextureCubeMapExt();
-		final int method771;
+		final int parameterCount;
 		final IntBuffer intBuffer;
-		(intBuffer = BufferUtils.createIntBuffer(method771 = GLConfiguration.method771())).put(array, n3, method771);
+		(intBuffer = BufferUtils.createIntBuffer(parameterCount = GLConfiguration.getTexGenParameterCount())).put(array, n3, parameterCount);
 		intBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glTexGeniv(n, n2, intBuffer));
 	}
@@ -627,9 +627,9 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 
 	public final synchronized void glTexGenxv(final int n, final int n2, final int[] array, final int n3) {
 		checkTextureCubeMapExt();
-		final int method771;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method771 = GLConfiguration.method771());
-		for (int i = 0; i < method771; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexGenParameterCount());
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(array[i] / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -638,9 +638,9 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 
 	public final synchronized void glTexGenxv(final int n, final int n2, final IntBuffer intBuffer) {
 		checkTextureCubeMapExt();
-		final int method771;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method771 = GLConfiguration.method771());
-		for (int i = 0; i < method771; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexGenParameterCount());
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(intBuffer.get() / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -649,10 +649,10 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 
 	public final synchronized void glGetTexGenfv(final int n, final int n2, final float[] array, final int n3) {
 		checkTextureCubeMapExt();
-		final int method771;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method771 = GLConfiguration.method771());
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexGenParameterCount());
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexGenfv(n, n2, floatBuffer));
-		floatBuffer.get(array, n3, method771);
+		floatBuffer.get(array, n3, parameterCount);
 	}
 
 	public final synchronized void glGetTexGenfv(final int n, final int n2, final FloatBuffer floatBuffer) {
@@ -662,10 +662,10 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 
 	public final synchronized void glGetTexGeniv(final int n, final int n2, final int[] array, final int n3) {
 		checkTextureCubeMapExt();
-		final int method771;
-		final IntBuffer intBuffer = BufferUtils.createIntBuffer(method771 = GLConfiguration.method771());
+		final int parameterCount;
+		final IntBuffer intBuffer = BufferUtils.createIntBuffer(parameterCount = GLConfiguration.getTexGenParameterCount());
 		EGL10Impl.g3d.sync(() -> GL11.glGetTexGeniv(n, n2, intBuffer));
-		intBuffer.get(array, n3, method771);
+		intBuffer.get(array, n3, parameterCount);
 	}
 
 	public final synchronized void glGetTexGeniv(final int n, final int n2, final IntBuffer intBuffer) {
@@ -675,20 +675,20 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 
 	public final synchronized void glGetTexGenxv(final int n, final int n2, final int[] array, final int n3) {
 		checkTextureCubeMapExt();
-		final int method771;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method771 = GLConfiguration.method771());
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexGenParameterCount());
 		EGL10Impl.g3d.sync(() ->GL11.glGetTexGenfv(n, n2, floatBuffer));
-		for (int i = 0; i < method771; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[i + n3] = (int) (floatBuffer.get(i) * 65536.0f);
 		}
 	}
 
 	public final synchronized void glGetTexGenxv(final int n, final int n2, final IntBuffer intBuffer) {
 		checkTextureCubeMapExt();
-		final int method771;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method771 = GLConfiguration.method771());
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexGenParameterCount());
 		EGL10Impl.g3d.sync(() ->GL11.glGetTexGenfv(n, n2, floatBuffer));
-		for (int i = 0; i < method771; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			intBuffer.put((int) (floatBuffer.get(i) * 65536.0f));
 		}
 	}
@@ -1169,9 +1169,9 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 			return;
 		}
 		if (n == GL11.GL_LIGHTING) {
-			GL10Impl.aBoolean1355 = true;
+			GL10Impl.lightingStateTouched = true;
 		} else if (n == GL11.GL_FOG) {
-			GL10Impl.aBoolean1358 = true;
+			GL10Impl.fogStateTouched = true;
 		}
 		EGL10Impl.g3d.async(() -> GL11.glDisable(n));
 	}
@@ -1197,9 +1197,9 @@ public final class GL11Impl extends GL10Impl implements javax.microedition.khron
 			return;
 		}
 		if (n == GL11.GL_LIGHTING) {
-			GL10Impl.aBoolean1355 = true;
+			GL10Impl.lightingStateTouched = true;
 		} else if (n == GL11.GL_FOG) {
-			GL10Impl.aBoolean1358 = true;
+			GL10Impl.fogStateTouched = true;
 		}
 		EGL10Impl.g3d.async(() -> GL11.glEnable(n));
 	}
