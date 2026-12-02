@@ -1442,46 +1442,46 @@ public final class Property implements IProperty, SelectionListener {
 				populateControllerSelector();
 			}
 		});
-		Button keymapClearBtn;
-		keymapClearBtn = new Button(this.keyMapControllerComp, SWT.FLAT | SWT.PUSH);
-		keymapClearBtn.setText(UILocale.get("OPTION_KEYMAP_CLEAR", "Clear"));
-		GridData layoutData3 = new GridData();
-		layoutData3.horizontalAlignment = GridData.CENTER;
-		layoutData3.verticalAlignment = GridData.CENTER;
-		keymapClearBtn.setLayoutData(layoutData3);
-		keymapClearBtn.addSelectionListener(new SelectionAdapter() {
-			public void widgetSelected(SelectionEvent e) {
-				num0Binding.setText("");
-				num1Binding.setText("");
-				num2Binding.setText("");
-				num3Binding.setText("");
-				num4Binding.setText("");
-				num5Binding.setText("");
-				num6Binding.setText("");
-				num7Binding.setText("");
-				num8Binding.setText("");
-				num9Binding.setText("");
-				starBinding.setText("");
-				poundBinding.setText("");
-				leftBinding.setText("");
-				rightBinding.setText("");
-				upBinding.setText("");
-				downBinding.setText("");
-				fireBinding.setText("");
-				leftSoftKeyBinding.setText("");
-				rightSoftKeyBinding.setText("");
-				if (controllerCombo.getText().equals("Keyboard")) {
-					for (int i = 0; i < Property.keyboardBindings.length; i++) {
-						Property.keyboardBindings[i] = "";
-						KeyMapping.mapDeviceKey(i, "");
-					}
-				} else {
-					for (int i = 0; i < 19; i++) {
-						Controllers.bind(controllerCombo.getSelectionIndex() - 1, i, "");
-					}
-				}
-			}
-		});
+//		Button keymapClearBtn;
+//		keymapClearBtn = new Button(this.keyMapControllerComp, SWT.FLAT | SWT.PUSH);
+//		keymapClearBtn.setText(UILocale.get("OPTION_KEYMAP_CLEAR", "Clear"));
+//		GridData layoutData3 = new GridData();
+//		layoutData3.horizontalAlignment = GridData.CENTER;
+//		layoutData3.verticalAlignment = GridData.CENTER;
+//		keymapClearBtn.setLayoutData(layoutData3);
+//		keymapClearBtn.addSelectionListener(new SelectionAdapter() {
+//			public void widgetSelected(SelectionEvent e) {
+//				num0Binding.setText("");
+//				num1Binding.setText("");
+//				num2Binding.setText("");
+//				num3Binding.setText("");
+//				num4Binding.setText("");
+//				num5Binding.setText("");
+//				num6Binding.setText("");
+//				num7Binding.setText("");
+//				num8Binding.setText("");
+//				num9Binding.setText("");
+//				starBinding.setText("");
+//				poundBinding.setText("");
+//				leftBinding.setText("");
+//				rightBinding.setText("");
+//				upBinding.setText("");
+//				downBinding.setText("");
+//				fireBinding.setText("");
+//				leftSoftKeyBinding.setText("");
+//				rightSoftKeyBinding.setText("");
+//				if (controllerCombo.getText().equals("Keyboard")) {
+//					for (int i = 0; i < Property.keyboardBindings.length; i++) {
+//						Property.keyboardBindings[i] = "";
+//						KeyMapping.mapDeviceKey(i, "");
+//					}
+//				} else {
+//					for (int i = 0; i < 19; i++) {
+//						Controllers.bind(controllerCombo.getSelectionIndex() - 1, i, "");
+//					}
+//				}
+//			}
+//		});
 		Button keymapResetBtn = new Button(this.keyMapControllerComp, SWT.FLAT | SWT.PUSH);
 		keymapResetBtn.setText(UILocale.get("OPTION_KEYMAP_RESET", "Reset"));
 		GridData layoutData4 = new GridData();
