@@ -7,39 +7,39 @@ import java.util.Hashtable;
  * EGLConfigImpl
  */
 public final class EGLConfigImpl extends EGLConfig {
-	private static Hashtable aHashtable1333;
-	int anInt1334;
+	private static Hashtable configsById;
+	int id;
 
-	private EGLConfigImpl(final int anInt1334) {
+	private EGLConfigImpl(final int id) {
 		super();
-		synchronized (EGLConfigImpl.aHashtable1333) {
-			this.anInt1334 = anInt1334;
-			EGLConfigImpl.aHashtable1333.put(new Integer(anInt1334), this);
+		synchronized (EGLConfigImpl.configsById) {
+			this.id = id;
+			EGLConfigImpl.configsById.put(new Integer(id), this);
 		}
 	}
 
-	public static EGLConfigImpl method779(final int n) {
-		synchronized (EGLConfigImpl.aHashtable1333) {
+	public static EGLConfigImpl getOrCreate(final int n) {
+		synchronized (EGLConfigImpl.configsById) {
 			final EGLConfigImpl value;
-			if ((value = (EGLConfigImpl) EGLConfigImpl.aHashtable1333.get(new Integer(n))) == null) {
+			if ((value = (EGLConfigImpl) EGLConfigImpl.configsById.get(new Integer(n))) == null) {
 				return new EGLConfigImpl(n);
 			}
 			return value;
 		}
 	}
 
-	public static int method780(final EGLConfig[] array) {
+	public static int copyConfigsAndGetCount(final EGLConfig[] array) {
 		if (array != null) {
-			EGLConfigImpl.aHashtable1333.values().toArray(array);
+			EGLConfigImpl.configsById.values().toArray(array);
 		}
-		return EGLConfigImpl.aHashtable1333.values().size();
+		return EGLConfigImpl.configsById.values().size();
 	}
 
 	public final String toString() {
-		return "EGLConfigImpl[" + this.anInt1334 + "]";
+		return "EGLConfigImpl[" + this.id + "]";
 	}
 
 	static {
-		EGLConfigImpl.aHashtable1333 = new Hashtable();
+		EGLConfigImpl.configsById = new Hashtable();
 	}
 }

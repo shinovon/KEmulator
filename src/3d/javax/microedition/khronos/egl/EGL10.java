@@ -6,9 +6,9 @@ import emulator.graphics3D.egl.EGLSurfaceImpl;
 
 public interface EGL10 extends EGL {
 	public static final Object EGL_DEFAULT_DISPLAY = new Object();
-	public static final EGLContext EGL_NO_CONTEXT = EGLContextImpl.method765(0);
-	public static final EGLDisplay EGL_NO_DISPLAY = EGLDisplayImpl.method803(0);
-	public static final EGLSurface EGL_NO_SURFACE = EGLSurfaceImpl.method782(0);
+	public static final EGLContext EGL_NO_CONTEXT = EGLContextImpl.getOrCreate(0);
+	public static final EGLDisplay EGL_NO_DISPLAY = EGLDisplayImpl.getOrCreate(0);
+	public static final EGLSurface EGL_NO_SURFACE = EGLSurfaceImpl.getOrCreate(0);
 	public static final int EGL_FALSE = 0;
 	public static final int EGL_TRUE = 1;
 	public static final int EGL_SUCCESS = 12288;

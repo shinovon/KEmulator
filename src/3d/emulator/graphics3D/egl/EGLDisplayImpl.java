@@ -7,21 +7,21 @@ import java.util.Hashtable;
  * EGLDisplayImpl
  */
 public final class EGLDisplayImpl extends EGLDisplay {
-	private static Hashtable aHashtable1352;
-	int anInt1353;
+	private static Hashtable displaysById;
+	int id;
 
-	private EGLDisplayImpl(final int anInt1353) {
+	private EGLDisplayImpl(final int id) {
 		super();
-		synchronized (EGLDisplayImpl.aHashtable1352) {
-			this.anInt1353 = anInt1353;
-			EGLDisplayImpl.aHashtable1352.put(new Integer(anInt1353), this);
+		synchronized (EGLDisplayImpl.displaysById) {
+			this.id = id;
+			EGLDisplayImpl.displaysById.put(new Integer(id), this);
 		}
 	}
 
-	public static EGLDisplayImpl method803(final int n) {
-		synchronized (EGLDisplayImpl.aHashtable1352) {
+	public static EGLDisplayImpl getOrCreate(final int n) {
+		synchronized (EGLDisplayImpl.displaysById) {
 			final EGLDisplayImpl value;
-			if ((value = (EGLDisplayImpl) EGLDisplayImpl.aHashtable1352.get(new Integer(n))) == null) {
+			if ((value = (EGLDisplayImpl) EGLDisplayImpl.displaysById.get(new Integer(n))) == null) {
 				return new EGLDisplayImpl(n);
 			}
 			return value;
@@ -29,10 +29,10 @@ public final class EGLDisplayImpl extends EGLDisplay {
 	}
 
 	public final String toString() {
-		return "EGLDisplayImpl[" + this.anInt1353 + "]";
+		return "EGLDisplayImpl[" + this.id + "]";
 	}
 
 	static {
-		EGLDisplayImpl.aHashtable1352 = new Hashtable();
+		EGLDisplayImpl.displaysById = new Hashtable();
 	}
 }

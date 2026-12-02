@@ -1306,36 +1306,36 @@ public final class Emulator3D implements IGraphics3D {
 					projection.transpose();
 					modelView.transpose();
 					GL11.glViewport(extendedX, targetHeight - extendedY - extendedHeight, extendedWidth, extendedHeight);
-					GL11.glMatrixMode(5889);
+					GL11.glMatrixMode(GL_PROJECTION);
 					GL11.glLoadMatrixf(memoryBuffers.getFloatBuffer(((Transform3D) projection.getImpl()).m_matrix));
-					GL11.glMatrixMode(5888);
+					GL11.glMatrixMode(GL_MODELVIEW);
 					GL11.glLoadMatrixf(memoryBuffers.getFloatBuffer(((Transform3D) modelView.getImpl()).m_matrix));
-					GL11.glDisable(2896);
+					GL11.glDisable(GL_LIGHTING);
 //					pixels = sprite.getImage().getBuffer();
 					pixels = memoryBuffers.getImageBuffer(sprite.getImage()._getImageData());
 					GL11.glRasterPos4f(0.0F, 0.0F, 0.0F, 1.0F);
-					GL11.glPixelStorei(3314, sprite.getImage().getWidth());
-					GL11.glPixelStorei(3315, clippedCrop[1]);
-					GL11.glPixelStorei(3316, clippedCrop[0]);
+					GL11.glPixelStorei(GL_UNPACK_ROW_LENGTH, sprite.getImage().getWidth());
+					GL11.glPixelStorei(GL_UNPACK_SKIP_ROWS, clippedCrop[1]);
+					GL11.glPixelStorei(GL_UNPACK_SKIP_PIXELS, clippedCrop[0]);
 					GL11.glBitmap(0, 0, 0.0F, 0.0F, rasterOffsetX, rasterOffsetY, pixels);
 					GL11.glPixelZoom(zoomX, -zoomY);
-					pixelFormat = 6407;
+					pixelFormat = GL_RGB;
 					short format;
 					switch (sprite.getImage().getFormat()) {
 						case 96:
-							format = 6406;
+							format = GL_ALPHA;
 							break;
 						case 97:
-							format = 6409;
+							format = GL_LUMINANCE;
 							break;
 						case 98:
-							format = 6410;
+							format = GL_LUMINANCE_ALPHA;
 							break;
 						case 99:
-							format = 6407;
+							format = GL_RGB;
 							break;
 						case 100:
-							format = 6408;
+							format = GL_RGBA;
 							break;
 						default:
 							break label84;
@@ -1348,10 +1348,10 @@ public final class Emulator3D implements IGraphics3D {
 				GL11.glColor4ub((byte) 255, (byte) 255, (byte) 255, (byte) (255 * alphaFactor));
 				GL11.glDisableClientState(GL_COLOR_ARRAY);
 
-				GL11.glDrawPixels(clippedCrop[2], clippedCrop[3], pixelFormat, 5121, pixels);
-				GL11.glPixelStorei(3314, 0);
-				GL11.glPixelStorei(3315, 0);
-				GL11.glPixelStorei(3316, 0);
+				GL11.glDrawPixels(clippedCrop[2], clippedCrop[3], pixelFormat, GL_UNSIGNED_BYTE, pixels);
+				GL11.glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+				GL11.glPixelStorei(GL_UNPACK_SKIP_ROWS, 0);
+				GL11.glPixelStorei(GL_UNPACK_SKIP_PIXELS, 0);
 			}
 		}
 	}

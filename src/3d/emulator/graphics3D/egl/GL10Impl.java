@@ -16,10 +16,11 @@ import java.util.Hashtable;
  * GL10
  */
 public class GL10Impl implements GL10, GL10Ext {
-	static int anInt1354;
-	static boolean aBoolean1355;
-	static boolean aBoolean1358;
-	static int anInt1359;
+	static int matrixMode;
+	// Both glEnable and glDisable set these flags; eglWaitNative uses them when restoring state.
+	static boolean lightingStateTouched;
+	static boolean fogStateTouched;
+	static int clearColorArgb;
 	EGLContext eglContext;
 	public static Hashtable threadToContext;
 	public static Hashtable contextToThread;
@@ -54,7 +55,7 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glClearColor(final float n, final float n2, final float n3, final float n4) {
-		GL10Impl.anInt1359 = ((int) (n4 * 255.0f) << 24) + ((int) (n * 255.0f) << 16) + ((int) (n2 * 255.0f) << 8) + (int) (n3 * 255.0f);
+		GL10Impl.clearColorArgb = ((int) (n4 * 255.0f) << 24) + ((int) (n * 255.0f) << 16) + ((int) (n2 * 255.0f) << 8) + (int) (n3 * 255.0f);
 		EGL10Impl.g3d.async(() -> GL11.glClearColor(n, n2, n3, n4));
 	}
 
@@ -169,10 +170,10 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glDisable(final int n) {
-		if (n == 2896) {
-			GL10Impl.aBoolean1355 = true;
-		} else if (n == 2912) {
-			GL10Impl.aBoolean1358 = true;
+		if (n == GL11.GL_LIGHTING) {
+			GL10Impl.lightingStateTouched = true;
+		} else if (n == GL11.GL_FOG) {
+			GL10Impl.fogStateTouched = true;
 		}
 		EGL10Impl.g3d.async(() -> GL11.glDisable(n));
 	}
@@ -190,10 +191,10 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glEnable(final int n) {
-		if (n == 2896) {
-			GL10Impl.aBoolean1355 = true;
-		} else if (n == 2912) {
-			GL10Impl.aBoolean1358 = true;
+		if (n == GL11.GL_LIGHTING) {
+			GL10Impl.lightingStateTouched = true;
+		} else if (n == GL11.GL_FOG) {
+			GL10Impl.fogStateTouched = true;
 		}
 		EGL10Impl.g3d.async(() -> GL11.glEnable(n));
 	}
@@ -215,9 +216,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glFogfv(final int n, final float[] array, final int n2) {
-		final int method768;
+		final int parameterCount;
 		final FloatBuffer floatBuffer;
-		(floatBuffer = BufferUtils.createFloatBuffer(method768 = GLConfiguration.method768(n))).put(array, n2, method768);
+		(floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getStateParameterCount(n))).put(array, n2, parameterCount);
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glFogfv(n, floatBuffer));
 	}
@@ -231,9 +232,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glFogxv(final int n, final int[] array, final int n2) {
-		final int method768;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768 = GLConfiguration.method768(n));
-		for (int i = 0; i < method768; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getStateParameterCount(n));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(array[n2 + i] / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -241,10 +242,10 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glFogxv(final int n, final IntBuffer intBuffer) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final int position = intBuffer.position();
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768);
-		for (int i = 0; i < method768; ++i) {
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount);
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(intBuffer.get(position + i) / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -274,35 +275,35 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glGetBooleanv(final int n, final boolean[] array, final int n2) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final ByteBuffer byteBuffer = BufferUtils.createByteBuffer(16);
 		EGL10Impl.g3d.sync(() -> GL11.glGetBooleanv(n, byteBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			array[n2 + i] = (byteBuffer.get(i) == 1);
 		}
 	}
 
 	public synchronized void glGetBooleanv(final int n, final IntBuffer intBuffer) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final ByteBuffer byteBuffer = BufferUtils.createByteBuffer(16);
 		EGL10Impl.g3d.sync(() -> GL11.glGetBooleanv(n, byteBuffer));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			intBuffer.put(byteBuffer.get(i));
 		}
 	}
 
 	public synchronized void glGetIntegerv(final int n, final int[] array, final int n2) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final IntBuffer intBuffer = BufferUtils.createIntBuffer(16);
 		EGL10Impl.g3d.sync(() -> GL11.glGetIntegerv(n, intBuffer));
-		intBuffer.get(array, n2, method768);
+		intBuffer.get(array, n2, parameterCount);
 	}
 
 	public synchronized void glGetIntegerv(final int n, final IntBuffer intBuffer) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final IntBuffer intBuffer2 = BufferUtils.createIntBuffer(16);
 		EGL10Impl.g3d.sync(() -> GL11.glGetIntegerv(n, intBuffer2));
-		for (int i = 0; i < method768; ++i) {
+		for (int i = 0; i < parameterCount; ++i) {
 			intBuffer.put(intBuffer2.get(i));
 		}
 	}
@@ -326,9 +327,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glLightModelfv(final int n, final float[] array, final int n2) {
-		final int method772;
+		final int parameterCount;
 		final FloatBuffer floatBuffer;
-		(floatBuffer = BufferUtils.createFloatBuffer(method772 = GLConfiguration.method772(n))).put(array, n2, method772);
+		(floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getLightModelParameterCount(n))).put(array, n2, parameterCount);
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glLightModelfv(n, floatBuffer));
 	}
@@ -342,9 +343,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glLightModelxv(final int n, final int[] array, final int n2) {
-		final int method772;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method772 = GLConfiguration.method772(n));
-		for (int i = 0; i < method772; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getLightModelParameterCount(n));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(array[n2 + i] / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -352,10 +353,10 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glLightModelxv(final int n, final IntBuffer intBuffer) {
-		final int method768 = GLConfiguration.method768(n);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n);
 		final int position = intBuffer.position();
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768);
-		for (int i = 0; i < method768; ++i) {
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount);
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(intBuffer.get(position + i) / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -367,9 +368,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glLightfv(final int n, final int n2, final float[] array, final int n3) {
-		final int method770 = GLConfiguration.method770(n2);
+		final int parameterCount = GLConfiguration.getLightParameterCount(n2);
 		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(4);
-		floatBuffer.put(array, n3, method770);
+		floatBuffer.put(array, n3, parameterCount);
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glLightfv(n, n2, floatBuffer));
 	}
@@ -383,9 +384,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glLightxv(final int n, final int n2, final int[] array, final int n3) {
-		final int method770;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method770 = GLConfiguration.method770(n2));
-		for (int i = 0; i < method770; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getLightParameterCount(n2));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(array[n3 + i] / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -393,10 +394,10 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glLightxv(final int n, final int n2, final IntBuffer intBuffer) {
-		final int method768 = GLConfiguration.method768(n2);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n2);
 		final int position = intBuffer.position();
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768);
-		for (int i = 0; i < method768; ++i) {
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount);
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(intBuffer.get(position + i) / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -453,9 +454,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glMaterialfv(final int n, final int n2, final float[] array, final int n3) {
-		final int method773;
+		final int parameterCount;
 		final FloatBuffer floatBuffer;
-		(floatBuffer = BufferUtils.createFloatBuffer(method773 = GLConfiguration.method773(n2))).put(array, n3, method773);
+		(floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getMaterialParameterCount(n2))).put(array, n3, parameterCount);
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glMaterialfv(n, n2, floatBuffer));
 	}
@@ -469,9 +470,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glMaterialxv(final int n, final int n2, final int[] array, final int n3) {
-		final int method773;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method773 = GLConfiguration.method773(n2));
-		for (int i = 0; i < method773; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getMaterialParameterCount(n2));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(array[n3 + i] / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -479,18 +480,18 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glMaterialxv(final int n, final int n2, final IntBuffer intBuffer) {
-		final int method768 = GLConfiguration.method768(n2);
+		final int parameterCount = GLConfiguration.getStateParameterCount(n2);
 		final int position = intBuffer.position();
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method768);
-		for (int i = 0; i < method768; ++i) {
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount);
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(intBuffer.get(position + i) / 65536.0f);
 		}
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glMaterialfv(n, n2, floatBuffer));
 	}
 
-	public synchronized void glMatrixMode(final int anInt1354) {
-		EGL10Impl.g3d.async(() -> GL11.glMatrixMode(GL10Impl.anInt1354 = anInt1354));
+	public synchronized void glMatrixMode(final int matrixMode) {
+		EGL10Impl.g3d.async(() -> GL11.glMatrixMode(GL10Impl.matrixMode = matrixMode));
 	}
 
 	public synchronized void glMultMatrixf(final float[] array, final int n) {
@@ -559,9 +560,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glPointParameterfv(final int n, final float[] array, final int n2) {
-		final int method774;
+		final int parameterCount;
 		final FloatBuffer floatBuffer;
-		(floatBuffer = BufferUtils.createFloatBuffer(method774 = GLConfiguration.method774(n))).put(array, n2, method774);
+		(floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getPointParameterCount(n))).put(array, n2, parameterCount);
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL14.glPointParameterfv(n, floatBuffer));
 	}
@@ -575,9 +576,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glPointParameterxv(final int n, final int[] array, final int n2) {
-		final int method774;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method774 = GLConfiguration.method774(n));
-		for (int i = 0; i < method774; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getPointParameterCount(n));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(array[n2 + i] / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -585,10 +586,10 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glPointParameterxv(final int n, final IntBuffer intBuffer) {
-		final int method774 = GLConfiguration.method774(n);
+		final int parameterCount = GLConfiguration.getPointParameterCount(n);
 		final int position = intBuffer.position();
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method774);
-		for (int i = 0; i < method774; ++i) {
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount);
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(intBuffer.get(position + i) / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -690,9 +691,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glTexEnviv(final int n, final int n2, final int[] array, final int n3) {
-		final int method775;
+		final int parameterCount;
 		final IntBuffer intBuffer;
-		(intBuffer = BufferUtils.createIntBuffer(method775 = GLConfiguration.method775(n2))).put(array, n3, method775);
+		(intBuffer = BufferUtils.createIntBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2))).put(array, n3, parameterCount);
 		intBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glTexEnviv(n, n2, intBuffer));
 	}
@@ -706,9 +707,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glTexEnvfv(final int n, final int n2, final float[] array, final int n3) {
-		final int method775;
+		final int parameterCount;
 		final FloatBuffer floatBuffer;
-		(floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2))).put(array, n3, method775);
+		(floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2))).put(array, n3, parameterCount);
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glTexEnvfv(n, n2, floatBuffer));
 	}
@@ -722,9 +723,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glTexEnvxv(final int n, final int n2, final int[] array, final int n3) {
-		final int method775;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2));
-		for (int i = 0; i < method775; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(array[n3 + i] / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -732,9 +733,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glTexEnvxv(final int n, final int n2, final IntBuffer intBuffer) {
-		final int method775;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method775 = GLConfiguration.method775(n2));
-		for (int i = 0; i < method775; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexEnvParameterCount(n2));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(intBuffer.get() / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -773,9 +774,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glTexParameterfv(final int n, final int n2, final float[] array, final int n3) {
-		final int method776;
+		final int parameterCount;
 		final FloatBuffer floatBuffer;
-		(floatBuffer = BufferUtils.createFloatBuffer(method776 = GLConfiguration.method776(n2))).put(array, n3, method776);
+		(floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexParameterCount(n2))).put(array, n3, parameterCount);
 		floatBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glTexParameterfv(n, n2, floatBuffer));
 	}
@@ -789,9 +790,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glTexParameteriv(final int n, final int n2, final int[] array, final int n3) {
-		final int method776;
+		final int parameterCount;
 		final IntBuffer intBuffer;
-		(intBuffer = BufferUtils.createIntBuffer(method776 = GLConfiguration.method776(n2))).put(array, n3, method776);
+		(intBuffer = BufferUtils.createIntBuffer(parameterCount = GLConfiguration.getTexParameterCount(n2))).put(array, n3, parameterCount);
 		intBuffer.position(0);
 		EGL10Impl.g3d.sync(() -> GL11.glTexParameteriv(n, n2, intBuffer));
 	}
@@ -801,9 +802,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glTexParameterxv(final int n, final int n2, final int[] array, final int n3) {
-		final int method776;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method776 = GLConfiguration.method776(n2));
-		for (int i = 0; i < method776; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexParameterCount(n2));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(array[n3 + i] / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -811,9 +812,9 @@ public class GL10Impl implements GL10, GL10Ext {
 	}
 
 	public synchronized void glTexParameterxv(final int n, final int n2, final IntBuffer intBuffer) {
-		final int method776;
-		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(method776 = GLConfiguration.method776(n2));
-		for (int i = 0; i < method776; ++i) {
+		final int parameterCount;
+		final FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(parameterCount = GLConfiguration.getTexParameterCount(n2));
+		for (int i = 0; i < parameterCount; ++i) {
 			floatBuffer.put(intBuffer.get() / 65536.0f);
 		}
 		floatBuffer.position(0);
@@ -855,10 +856,10 @@ public class GL10Impl implements GL10, GL10Ext {
 		return 0;
 	}
 
-	public GL10Impl(final EGLContext anEGLContext1356) {
+	public GL10Impl(final EGLContext eglContext) {
 		super();
 		this.eglContext = null;
-		this.eglContext = anEGLContext1356;
+		this.eglContext = eglContext;
 	}
 
 	static {

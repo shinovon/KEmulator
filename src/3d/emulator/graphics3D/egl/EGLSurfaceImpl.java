@@ -8,45 +8,45 @@ import java.util.Hashtable;
  * EGLSurfaceImpl
  */
 public final class EGLSurfaceImpl extends EGLSurface {
-	static final Hashtable aHashtable1335;
-	private int anInt1336;
-	private Graphics aGraphics1337;
+	static final Hashtable surfacesById;
+	private int id;
+	private Graphics graphics;
 
-	private EGLSurfaceImpl(final int anInt1336, final int n, final int n2) {
+	private EGLSurfaceImpl(final int id, final int n, final int n2) {
 		super();
-		synchronized (EGLSurfaceImpl.aHashtable1335) {
-			this.anInt1336 = anInt1336;
-			EGLSurfaceImpl.aHashtable1335.put(new Integer(anInt1336), this);
+		synchronized (EGLSurfaceImpl.surfacesById) {
+			this.id = id;
+			EGLSurfaceImpl.surfacesById.put(new Integer(id), this);
 		}
 	}
 
-	public static EGLSurfaceImpl method781(final int n, final int n2, final int n3) {
-		synchronized (EGLSurfaceImpl.aHashtable1335) {
+	public static EGLSurfaceImpl getOrCreate(final int n, final int n2, final int n3) {
+		synchronized (EGLSurfaceImpl.surfacesById) {
 			final EGLSurfaceImpl value;
-			if ((value = (EGLSurfaceImpl) EGLSurfaceImpl.aHashtable1335.get(new Integer(n))) == null) {
+			if ((value = (EGLSurfaceImpl) EGLSurfaceImpl.surfacesById.get(new Integer(n))) == null) {
 				return new EGLSurfaceImpl(n, n2, n3);
 			}
 			return value;
 		}
 	}
 
-	public static EGLSurfaceImpl method782(final int n) {
-		return method781(n, -1, -1);
+	public static EGLSurfaceImpl getOrCreate(final int n) {
+		return getOrCreate(n, -1, -1);
 	}
 
 	public final String toString() {
-		return "EGLSurfaceImpl[" + this.anInt1336 + "]";
+		return "EGLSurfaceImpl[" + this.id + "]";
 	}
 
-	public final void method783(final Graphics aGraphics1337) {
-		this.aGraphics1337 = aGraphics1337;
+	public final void setGraphics(final Graphics graphics) {
+		this.graphics = graphics;
 	}
 
-	public final Graphics method784() {
-		return this.aGraphics1337;
+	public final Graphics getGraphics() {
+		return this.graphics;
 	}
 
 	static {
-		aHashtable1335 = new Hashtable();
+		surfacesById = new Hashtable();
 	}
 }
