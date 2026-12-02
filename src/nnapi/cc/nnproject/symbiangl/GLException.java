@@ -1,7 +1,7 @@
 /*
 Copyright (c) 2025 Arman Jussupgaliyev
 */
-package ru.nnproject.symbiangl;
+package cc.nnproject.symbiangl;
 
 public class GLException extends RuntimeException {
 	
