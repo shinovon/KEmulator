@@ -10,6 +10,7 @@ import java.net.ConnectException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public final class HttpConnectionImpl implements HttpConnection {
@@ -18,6 +19,7 @@ public final class HttpConnectionImpl implements HttpConnection {
 	private int state;
 	private int headerOffset;
 	private Map<String, String> requestHeaders = new HashMap<>();
+	private Map<String, List<String>> requestProperties;
 
 	private void method134(final String s) {
 		if (this.url.startsWith("http://10.0.0.172")) {
@@ -110,15 +112,14 @@ public final class HttpConnectionImpl implements HttpConnection {
 		try {
 			if (getRequestProperty("User-Agent") == null) {
 				if (Emulator.httpUserAgent != null) {
-					connection.setRequestProperty("User-Agent",
-							Emulator.httpUserAgent);
+					setRequestProperty("User-Agent", Emulator.httpUserAgent);
 				} else {
-					connection.setRequestProperty("User-Agent",
+					setRequestProperty("User-Agent",
 							AppSettings.microeditionPlatform + " (KEmulator/" + Emulator.version + "; Profile/MIDP-2.1 Configuration/CLDC-1.1)");
 				}
 			}
 		} catch (Exception ignored) {}
-		Connections.httpRequest(this, connection.getRequestProperties());
+		Connections.httpRequest(this, requestProperties != null ? requestProperties : connection.getRequestProperties());
 		connection.connect();
 		Connections.httpResponse(this, connection.getHeaderFields());
 		try {
@@ -244,7 +245,7 @@ public final class HttpConnectionImpl implements HttpConnection {
 
 	public final OutputStream openOutputStream() throws IOException {
 		if (state != 0) throw new IOException();
-		connect();
+		requestProperties = connection.getRequestProperties();
 		try {
 			return this.connection.getOutputStream();
 		} catch (Exception ex) {
