@@ -9,12 +9,15 @@ import java.io.*;
 import java.net.ConnectException;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 
 public final class HttpConnectionImpl implements HttpConnection {
 	HttpURLConnection connection;
 	private String url;
 	private int state;
 	private int headerOffset;
+	private Map<String, String> requestHeaders = new HashMap<>();
 
 	private void method134(final String s) {
 		if (this.url.startsWith("http://10.0.0.172")) {
@@ -83,7 +86,11 @@ public final class HttpConnectionImpl implements HttpConnection {
 	}
 
 	public final String getRequestProperty(final String s) {
-		return this.connection.getRequestProperty(s);
+		try {
+			return this.connection.getRequestProperty(s);
+		} catch (IllegalStateException e) {
+			return requestHeaders.get(s);
+		}
 	}
 
 	public final void setRequestProperty(final String s, final String s2) throws IOException {
@@ -94,6 +101,7 @@ public final class HttpConnectionImpl implements HttpConnection {
 			return;
 		}
 		connection.setRequestProperty(s, s2);
+		requestHeaders.put(s, s2);
 	}
 
 	private void connect() throws IOException {
@@ -236,6 +244,7 @@ public final class HttpConnectionImpl implements HttpConnection {
 
 	public final OutputStream openOutputStream() throws IOException {
 		if (state != 0) throw new IOException();
+		connect();
 		try {
 			return this.connection.getOutputStream();
 		} catch (Exception ex) {
