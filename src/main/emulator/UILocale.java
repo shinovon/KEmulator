@@ -24,6 +24,7 @@ public final class UILocale {
 		}
 	}
 
+	@Deprecated
 	public static String get(final String s, final String def) {
 		String r = def;
 		try {
@@ -47,6 +48,7 @@ public final class UILocale {
 		return r;
 	}
 
+	@Deprecated
 	public static String get(final String s) {
 		return get(s, null);
 	}

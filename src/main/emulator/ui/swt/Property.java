@@ -2234,17 +2234,17 @@ public final class Property implements IProperty, SelectionListener {
 		
 		this.xrayOverlapCheck = new Button(grpDebug, SWT.CHECK);
 		xrayOverlapCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		xrayOverlapCheck.setText(UILocale.get("OPTION_SYSTEM_XRAY_BG", "X-Ray View: OverLap images"));
+		xrayOverlapCheck.setText("X-Ray View: Overlap images");
 		this.xrayOverlapCheck.setSelection(Settings.xrayOverlapScreen);
 		
 		this.xrayClipCheck = new Button(grpDebug, SWT.CHECK);
 		xrayClipCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		xrayClipCheck.setText(UILocale.get("OPTION_SYSTEM_XRAY_CLIP", "X-Ray View: Show image clipping region"));
+		xrayClipCheck.setText("X-Ray View: Show image clipping region");
 		this.xrayClipCheck.setSelection(Settings.xrayShowClipBorder);
 		
 		this.recordReleasedImagesCheck = new Button(grpDebug, SWT.CHECK);
 		recordReleasedImagesCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		recordReleasedImagesCheck.setText(UILocale.get("OPTION_SYSTEM_RELEASED_IMG", "Memory View: Record released images"));
+		recordReleasedImagesCheck.setText("Memory View: Record released images");
 		this.recordReleasedImagesCheck.setSelection(Settings.recordReleasedImg);
 
 		storeCreatedImagesBtn = new Button(grpDebug, SWT.CHECK);
@@ -2259,12 +2259,12 @@ public final class Property implements IProperty, SelectionListener {
 		
 		this.trackAllocationsCheck = new Button(grpDebug, SWT.CHECK);
 		trackAllocationsCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		trackAllocationsCheck.setText(UILocale.get("OPTION_SYSTEM_TRACK_NEW", "Trace \"new/new[]...\" operations"));
+		trackAllocationsCheck.setText("Trace \"new/new[]...\" operations");
 		this.trackAllocationsCheck.setSelection(Settings.traceNew);
 		
 		this.trackMethodCallsCheck = new Button(grpDebug, SWT.CHECK);
 		trackMethodCallsCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		trackMethodCallsCheck.setText(UILocale.get("OPTION_SYSTEM_TRACK_METHOD", "Trace method calls"));
+		trackMethodCallsCheck.setText("Trace method calls");
 		this.trackMethodCallsCheck.setSelection(Settings.traceCalls);
 
 		traceHttpConnectionCheck = new Button(grpDebug, SWT.CHECK);
@@ -2279,7 +2279,7 @@ public final class Property implements IProperty, SelectionListener {
 		
 		antiAliasBtn = new Button(grpMisc, SWT.CHECK);
 		antiAliasBtn.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		antiAliasBtn.setText(UILocale.get("OPTION_SYSTEM_AWT_ANTIALIASING", "AWT Smooth drawing"));
+		antiAliasBtn.setText("LCDUI Graphics anti-aliasing");
 		antiAliasBtn.setSelection(Settings.awtAntiAliasing);
 
 		passMinimizeBtn = new Button(grpMisc, SWT.CHECK);
