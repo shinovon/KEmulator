@@ -2,6 +2,7 @@ package javax.microedition.m3g;
 
 import emulator.graphics2D.IImage;
 import emulator.graphics3D.lwjgl.Emulator3D;
+import emulator.graphics3D.view.M3GView3D;
 
 import javax.microedition.lcdui.Image;
 
@@ -17,8 +18,12 @@ public class Image2D extends Object3D {
 	private byte[] imageData;
 	private boolean mutable;
 	private static byte[] tmp;
-	public boolean loaded;
+
 	private int id;
+	private boolean loaded;
+
+	private int viewId;
+	private boolean viewLoaded;
 //	private ByteBuffer buffer;
 //	private int size;
 
@@ -125,7 +130,7 @@ public class Image2D extends Object3D {
 				for (int row = 0; row < height; ++row) {
 					System.arraycopy(image, row * width * bytesPerPixel, this.imageData, ((y + row) * this.width + x) * bytesPerPixel, width * bytesPerPixel);
 				}
-				((Emulator3D) Graphics3D.getImpl()).invalidateTexture(this);
+				invalidate();
 			}
 		} else {
 			throw new IllegalArgumentException();
@@ -287,24 +292,40 @@ public class Image2D extends Object3D {
 
 	protected void finalize() {
 		// check if was binded
-		if (id == 0) return;
-		((Emulator3D) Graphics3D.getImpl()).finalizeTexture(this);
+		if (id != 0) {
+			((Emulator3D) Graphics3D.getImpl()).finalizeTexture(this);
+		}
+		if (viewId != 0) {
+			M3GView3D.getViewInstance().finalizeTexture(this);
+		}
 	}
 
-	public boolean _isLoaded() {
-		return loaded;
+	public boolean _isLoaded(boolean view) {
+		return view ? viewLoaded : loaded;
 	}
 
-	public void _setLoaded(boolean b) {
-		loaded = b;
+	public void _setLoaded(boolean view, boolean value) {
+		if (view) {
+			viewLoaded = value;
+			return;
+		}
+		loaded = value;
 	}
 
-	public void _setId(int id) {
+	public void _setId(boolean view, int id) {
+		if (view) {
+			viewId = id;
+			viewLoaded = false;
+			return;
+		}
 		this.id = id;
 		loaded = false;
 	}
 
-	public int _getId() {
+	public int _getId(boolean view) {
+		if (view) {
+			return viewId;
+		}
 		return id;
 	}
 
@@ -349,7 +370,12 @@ public class Image2D extends Object3D {
 			pixels[i * 3 + 2] = (byte) (data[i] & 255);
 		}
 //		allocateBuffer(imageData.length);
-		((Emulator3D) Graphics3D.getImpl()).invalidateTexture(this);
+		invalidate();
+	}
+
+	private void invalidate() {
+		loaded = false;
+		viewLoaded = false;
 	}
 
 //	public ByteBuffer getBuffer() {

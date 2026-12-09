@@ -152,13 +152,13 @@ public class Render {
 				GL11.glEnable(GL_POINT_SMOOTH);
 				GL11.glEnable(GL_LINE_SMOOTH);
 				GL11.glEnable(GL_POLYGON_SMOOTH);
-				if (!Emulator3D.useGL11())
+				if (!Emulator3D.getInstance().useGL11())
 					GL11.glEnable(GL_MULTISAMPLE);
 			} else {
 				GL11.glDisable(GL_POINT_SMOOTH);
 				GL11.glDisable(GL_LINE_SMOOTH);
 				GL11.glDisable(GL_POLYGON_SMOOTH);
-				if (!Emulator3D.useGL11())
+				if (!Emulator3D.getInstance().useGL11())
 					GL11.glDisable(GL_MULTISAMPLE);
 			}
 

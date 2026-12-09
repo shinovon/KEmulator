@@ -1,5 +1,6 @@
 package javax.microedition.m3g;
 
+import emulator.graphics3D.lwjgl.Emulator3D;
 import emulator.graphics3D.m3g.MeshMorph;
 
 public class MorphingMesh extends Mesh {
@@ -119,9 +120,10 @@ public class MorphingMesh extends Mesh {
 	}
 
 	protected boolean rayIntersect(int scope, float[] ray, RayIntersection ri, Transform transform) {
-		MeshMorph.getInstance().getMorphedVertexBuffer(this);
-		MeshMorph.getInstance().clearCache();
-		return super.rayIntersect(scope, ray, ri, transform, MeshMorph.getInstance().morphed);
+		MeshMorph meshMorph = Emulator3D.getInstance().getMeshMorph();
+		meshMorph.getMorphedVertexBuffer(this);
+		meshMorph.clearCache();
+		return super.rayIntersect(scope, ray, ri, transform, meshMorph.morphed);
 	}
 
 	public float getBaseWeight() {

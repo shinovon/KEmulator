@@ -5,6 +5,7 @@ import emulator.Emulator;
 import emulator.graphics3D.G3DUtils;
 import emulator.graphics3D.Transform3D;
 import emulator.graphics3D.Vector4f;
+import emulator.graphics3D.lwjgl.Common3D;
 import emulator.graphics3D.lwjgl.Emulator3D;
 import emulator.graphics3D.lwjgl.GLCanvasUtil;
 import emulator.graphics3D.lwjgl.LWJGLUtil;
@@ -33,15 +34,9 @@ import static org.lwjgl.opengl.EXTTextureFilterAnisotropic.GL_TEXTURE_MAX_ANISOT
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL12.GL_CLAMP_TO_EDGE;
 
-public final class M3GView3D implements PaintListener, Runnable {
+public final class M3GView3D extends Common3D implements PaintListener, Runnable {
 	private static M3GView3D instance;
-	private LWJGLUtil memoryBuffers;
-	private RenderPipe renderPipe;
 	private boolean xray;
-	private int viewportWidth;
-	private int viewportHeight;
-	private float depthRangeNear;
-	private float depthRangeFar;
 	private static Camera camera;
 	private static Transform cameraTransform = new Transform();
 	private static Vector lights = new Vector();
@@ -49,7 +44,6 @@ public final class M3GView3D implements PaintListener, Runnable {
 	private static Canvas canvas;
 	private static ByteBuffer buffer;
 	private static ImageData bufferImage;
-	private static GLCapabilities capabilities;
 	private static long window;
 	private boolean paintListenerSet;
 
@@ -57,8 +51,6 @@ public final class M3GView3D implements PaintListener, Runnable {
 		instance = this;
 		this.depthRangeNear = 0.0F;
 		this.depthRangeFar = 1.0F;
-		memoryBuffers = new LWJGLUtil();
-		renderPipe = new RenderPipe();
 	}
 
 	public static M3GView3D getViewInstance() {
@@ -81,16 +73,17 @@ public final class M3GView3D implements PaintListener, Runnable {
 		this.xray = xray;
 	}
 
+	/*
 	public final void setViewport(int width, int height) {
 		this.viewportWidth = width;
 		this.viewportHeight = height;
 	}
-
-	private void setupViewport() {
+*/
+	protected void setupViewport() {
 		GL11.glViewport(0, 0, this.viewportWidth, this.viewportHeight);
 		GL11.glScissor(0, 0, this.viewportWidth, this.viewportHeight);
 	}
-
+/*
 	private void setupDepth() {
 		GL11.glDepthRange((double) this.depthRangeNear, (double) this.depthRangeFar);
 	}
@@ -192,7 +185,7 @@ public final class M3GView3D implements PaintListener, Runnable {
 				Appearance ap = mesh.getAppearance(ro.submeshIndex);
 
 				if (indices != null && ap != null) {
-					VertexBuffer vb = MeshMorph.getViewInstance().getMorphedVertexBuffer(mesh);
+					VertexBuffer vb = meshMorph.getMorphedVertexBuffer(mesh);
 					renderVertex(vb, indices, ap, ro.trans, mesh.getScope(), ro.alphaFactor);
 				}
 			} else {
@@ -201,7 +194,7 @@ public final class M3GView3D implements PaintListener, Runnable {
 		}
 
 		renderPipe.clear();
-		MeshMorph.getViewInstance().clearCache();
+		meshMorph.clearCache();
 	}
 
 	private void renderVertex(VertexBuffer vertexBuffer, IndexBuffer indexBuffer, Appearance appearance, Transform transform, int scope, float alphaFactor) {
@@ -391,7 +384,7 @@ public final class M3GView3D implements PaintListener, Runnable {
 				GL11.glPixelStorei(GL_UNPACK_SKIP_PIXELS, 0);
 			}
 		}
-	}
+	}*/
 
 	public final boolean init(Canvas canvas) {
 		M3GView3D.canvas = canvas;
@@ -562,6 +555,7 @@ public final class M3GView3D implements PaintListener, Runnable {
 
 	}
 
+	/*
 	private void setupAppearance(Appearance appearance, boolean isSprite) {
 		if (!isSprite) {
 			this.setupPolygonMode(appearance.getPolygonMode());
@@ -819,8 +813,6 @@ public final class M3GView3D implements PaintListener, Runnable {
 						texFormat = GL_RGBA;
 				}
 
-                /*if (!useGL11() && capabilities.OpenGL14)
-                    GL11.glTexParameteri(GL_TEXTURE_2D, GL14.GL_GENERATE_MIPMAP, GL_TRUE);*/
 
 				GL11.glTexImage2D(GL_TEXTURE_2D, 0,
 						texFormat, image2D.getWidth(), image2D.getHeight(), 0,
@@ -922,11 +914,6 @@ public final class M3GView3D implements PaintListener, Runnable {
 		if (err != GL11.GL_NO_ERROR) {
 			Emulator.getEmulator().getLogStream().println("M3GView GL Error: " + err);
 		}
-	}
-
-	private static boolean useGL11() {
-		return !capabilities.OpenGL12;
-//        return useSoftwareWgl;
 	}
 
 	//CameraCache.camera -> camera
@@ -1043,6 +1030,8 @@ public final class M3GView3D implements PaintListener, Runnable {
 		}
 	}
 
+	 */
+
 	public final void drawGrid(float cellSize) {
 		this.setupViewport();
 		this.setupDepth();
@@ -1154,5 +1143,41 @@ public final class M3GView3D implements PaintListener, Runnable {
 		GL11.glVertex3f(0.1F, -0.1F, 1.0F);
 		GL11.glVertex3f(0.1F, 0.1F, 1.0F);
 		GL11.glEnd();
+	}
+
+	public Camera getCamera() {
+		return camera;
+	}
+
+	public Transform getCameraTransform() {
+		return cameraTransform;
+	}
+
+	public Vector getLights() {
+		return lights;
+	}
+
+	public Vector getLightsTransform() {
+		return lightsTransforms;
+	}
+
+	public boolean isXrayEnabled() {
+		return xray;
+	}
+
+	public boolean isDepthBufferEnabled() {
+		return true;
+	}
+
+	public int getTargetHeight() {
+		return viewportHeight;
+	}
+
+	public void sync(Runnable r) {
+		r.run();
+	}
+
+	public void async(Runnable r) {
+		r.run();
 	}
 }

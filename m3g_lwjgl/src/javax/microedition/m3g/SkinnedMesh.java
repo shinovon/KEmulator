@@ -191,9 +191,10 @@ public class SkinnedMesh extends Mesh {
 	}
 
 	protected boolean rayIntersect(int scope, float[] ray, RayIntersection ri, Transform transform) {
-		MeshMorph.getInstance().getMorphedVertexBuffer(this);
-		MeshMorph.getInstance().clearCache();
-		boolean hit = super.rayIntersect(scope, ray, ri, transform, MeshMorph.getInstance().morphed);
+		MeshMorph meshMorph = Emulator3D.getInstance().getMeshMorph();
+		meshMorph.getMorphedVertexBuffer(this);
+		meshMorph.clearCache();
+		boolean hit = super.rayIntersect(scope, ray, ri, transform, meshMorph.morphed);
 
 		Transform skeletonTransform = new Transform(transform);
 		Transform localSkeletonTransform = new Transform();

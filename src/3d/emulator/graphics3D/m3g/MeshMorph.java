@@ -9,8 +9,6 @@ import java.util.Hashtable;
 import java.util.Vector;
 
 public final class MeshMorph {
-	private static MeshMorph inst;
-	private static MeshMorph viewInst;
 	private Hashtable cacheTable = new Hashtable();
 	public VertexBuffer morphed;
 	private VertexArray[] tmpMorphTargets;
@@ -24,22 +22,6 @@ public final class MeshMorph {
 	private float[] tmp = new float[4];
 	private float[] tmpScaleBias = new float[4];
 	private float[] maxPos = new float[3], minPos = new float[3];
-
-	public static MeshMorph getInstance() {
-		if (inst == null) {
-			inst = new MeshMorph();
-		}
-
-		return inst;
-	}
-
-	public static MeshMorph getViewInstance() {
-		if (viewInst == null) {
-			viewInst = new MeshMorph();
-		}
-
-		return viewInst;
-	}
 
 	public final void clearCache() {
 		cacheTable.clear();

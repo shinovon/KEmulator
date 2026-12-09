@@ -45,11 +45,16 @@ import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL12.GL_CLAMP_TO_EDGE;
 import static org.lwjgl.opengl.GL13.GL_MULTISAMPLE;
 
-public final class Emulator3D implements IGraphics3D {
+public final class Emulator3D extends Common3D implements IGraphics3D {
+
+	public static final int MaxViewportWidth = 2048;
+	public static final int MaxViewportHeight = 2048;
+	public static final int MaxViewportDimension = 2048;
+	public static final int MaxTextureDimension = 2048;
+	public static final int MaxSpriteCropDimension = 1024;
+	public static final int MaxTransformsPerVertex = 4;
 
 	private static Emulator3D instance;
-	private final LWJGLUtil memoryBuffers;
-	private final RenderPipe renderPipe;
 	private Object target;
 	private boolean depthBufferEnabled;
 	private int hints;
@@ -80,31 +85,10 @@ public final class Emulator3D implements IGraphics3D {
 	private static ImageData swtBufferImage;
 	public static final PaletteData swtPalleteData = new PaletteData(-16777216, 16711680, '\uff00');
 	private static final Hashtable properties = new Hashtable();
-	private float depthRangeNear;
-	private float depthRangeFar;
-	private int viewportX;
-	private int viewportY;
-	private int viewportWidth;
-	private int viewportHeight;
-
-	private static final Vector<Integer> usedGLTextures = new Vector();
-	private static final Vector<Integer> unusedGLTextures = new Vector();
-
-	public static final int MaxViewportWidth = 2048;
-	public static final int MaxViewportHeight = 2048;
-	public static final int MaxViewportDimension = 2048;
-	public static final int NumTextureUnits = 10;
-	public static final int MaxTextureDimension = 2048;
-	public static final int MaxSpriteCropDimension = 1024;
-	public static final int MaxLights = 8;
-	public static final int MaxTransformsPerVertex = 4;
-	private boolean exiting;
-	private final Map<Integer, Image2D> texturesTable = new WeakHashMap<Integer, Image2D>();
 
 	private boolean flipImage;
 
 	private static Canvas glCanvas;
-	private static GLCapabilities capabilities;
 
 	private static long window;
 	private boolean initialized;
@@ -135,9 +119,6 @@ public final class Emulator3D implements IGraphics3D {
 			properties.put("coreID", "@KEmulator LWJ-OpenGL-M3G @liang.wu");
 			properties.put("version", "nnmod " + Emulator.version + (Emulator.revision.length() != 0 ? " (git: " + Emulator.revision + ")" : ""));
 		}
-
-		memoryBuffers = new LWJGLUtil();
-		renderPipe = new RenderPipe();
 	}
 
 	public static Emulator3D getInstance() {
@@ -163,7 +144,7 @@ public final class Emulator3D implements IGraphics3D {
 	}
 
 	public synchronized final void bindTarget(Object target, boolean forceWindow) {
-		if (exiting) {
+		if (disposed) {
 			// Infinite lock instead just throwing an exception
 			try {
 				wait();
@@ -286,13 +267,7 @@ public final class Emulator3D implements IGraphics3D {
 				if (!AppSettings.m3gFlushImmediately)
 					swapBuffers();
 
-				while (!unusedGLTextures.isEmpty())
-					releaseTexture(unusedGLTextures.get(0));
-
-				if (exiting) {
-					while (!usedGLTextures.isEmpty())
-						releaseTexture(usedGLTextures.get(0));
-				}
+				releaseTextures(!disposed);
 			});
 		}
 
@@ -301,10 +276,6 @@ public final class Emulator3D implements IGraphics3D {
 		}
 
 		this.target = null;
-	}
-
-	public static boolean useGL11() {
-		return !capabilities.OpenGL12;
 	}
 
 	private void releaseContext() {
@@ -480,6 +451,7 @@ public final class Emulator3D implements IGraphics3D {
 		return properties;
 	}
 
+	/*
 	public final void setDepthRange(float near, float far) {
 		depthRangeNear = near;
 		depthRangeFar = far;
@@ -495,15 +467,15 @@ public final class Emulator3D implements IGraphics3D {
 		viewportWidth = w;
 		viewportHeight = h;
 	}
-
-	private void setupViewport() {
+*/
+	protected void setupViewport() {
 		async(() -> {
 			GL11.glViewport(viewportX, targetHeight - viewportY - viewportHeight, viewportWidth, viewportHeight);
 			GL11.glScissor(viewportX, targetHeight - viewportY - viewportHeight, viewportWidth, viewportHeight);
 		});
 	}
-
-	public final void clearBackgound(Object bgObj) {
+/*
+	public final void clearBackground(Object bgObj) {
 		sync(() -> {
 			Background bg = (Background) bgObj;
 
@@ -894,7 +866,7 @@ public final class Emulator3D implements IGraphics3D {
 	}
 
 	private void draw(VertexBuffer vb, IndexBuffer indices, Appearance ap, float alphaFactor) {
-		if (exiting) return;
+		if (disposed) return;
 		Profiler3D.LWJGL_drawCallCount++;
 
 		VertexArray colors = vb.getColors();
@@ -962,11 +934,11 @@ public final class Emulator3D implements IGraphics3D {
 					GL13.glClientActiveTexture(GL13.GL_TEXTURE0 + i);
 				}
 
-				int id = image2D._getId();
+				int id = image2D._getId(false);
 				if (id == 0) {
 					id = GL11.glGenTextures();
-					image2D._setId(id);
-					image2D._setLoaded(false);
+					image2D._setId(false, id);
+					image2D._setLoaded(false, false);
 					if (!usedGLTextures.contains(id))
 						usedGLTextures.add(id);
 					texturesTable.put(id, image2D);
@@ -1003,8 +975,8 @@ public final class Emulator3D implements IGraphics3D {
 				blendColor[3] = 1.0F;
 				GL11.glTexEnvfv(GL_TEXTURE_ENV, GL_TEXTURE_ENV_COLOR, memoryBuffers.getFloatBuffer(blendColor));
 
-				if (!image2D._isLoaded()) {
-					image2D._setLoaded(true);
+				if (!image2D._isLoaded(false)) {
+					image2D._setLoaded(false, true);
 
 					Profiler3D.LWJGL_glTexImage2DCount++;
 
@@ -1112,7 +1084,7 @@ public final class Emulator3D implements IGraphics3D {
 
 				Image2D image2D = tex.getImage();
 
-				if (image2D._getId() != 0) {
+				if (image2D._getId(false) != 0) {
 					if (!useGL11()) {
 						GL13.glActiveTexture(GL13.GL_TEXTURE0 + i);
 						GL13.glClientActiveTexture(GL13.GL_TEXTURE0 + i);
@@ -1134,7 +1106,7 @@ public final class Emulator3D implements IGraphics3D {
 			Emulator.getEmulator().getLogStream().println("GL Error: " + err);
 		}
 	}
-
+*/
 	public synchronized void render(World world) {
 		sync(() -> {
 			Transform camTrans = new Transform();
@@ -1148,7 +1120,7 @@ public final class Emulator3D implements IGraphics3D {
 			renderPushedNodes();
 		});
 	}
-
+/*
 	public synchronized void render(Node node, Transform transform) {
 		sync(() -> {
 			renderPipe.pushRenderNode(node, transform);
@@ -1355,6 +1327,7 @@ public final class Emulator3D implements IGraphics3D {
 			}
 		}
 	}
+	 */
 
 	public final void v3bind(Graphics graphics) {
 	}
@@ -1363,24 +1336,6 @@ public final class Emulator3D implements IGraphics3D {
 	}
 
 	public final void v3flush() {
-	}
-
-	public void finalizeTexture(Image2D image2D) {
-		int id = image2D._getId();
-		if (id == 0) return;
-
-		if (usedGLTextures.contains(id))
-			usedGLTextures.removeElement(id);
-
-		if (!unusedGLTextures.contains(id))
-			unusedGLTextures.add(id);
-
-		image2D._setId(0);
-	}
-
-	public void releaseTextures() {
-		while (!usedGLTextures.isEmpty()) releaseTexture(usedGLTextures.get(0));
-		while (!unusedGLTextures.isEmpty()) releaseTexture(unusedGLTextures.get(0));
 	}
 
 	public static void exit() {
@@ -1398,10 +1353,10 @@ public final class Emulator3D implements IGraphics3D {
 	}
 
 	private void dispose() {
-		exiting = true;
+		disposed = true;
 		if (initialized && useM3gThread) {
 			sync(() -> {
-				releaseTextures();
+				releaseTextures(false);
 				releaseContext();
 			});
 		}
@@ -1410,23 +1365,6 @@ public final class Emulator3D implements IGraphics3D {
 			glfwDestroyWindow(window);
 		}
 	}
-
-	public void invalidateTexture(Image2D image2D) {
-		image2D._setLoaded(false);
-	}
-
-	private void releaseTexture(int id) {
-		GL11.glDeleteTextures(id);
-		usedGLTextures.removeElement(id);
-		unusedGLTextures.removeElement(id);
-		if (texturesTable.containsKey(id)) {
-			Image2D img = texturesTable.get(id);
-			if (img != null)
-				img._setId(0);
-		}
-		texturesTable.remove(id);
-	}
-
 	public void setFlipImage(boolean b) {
 		flipImage = b;
 	}
@@ -1440,7 +1378,7 @@ public final class Emulator3D implements IGraphics3D {
 				glfwDestroyWindow(window);
 				window = 0;
 			}
-			if (exiting) return;
+			if (disposed) return;
 			// the drawable is (re)created below, so any cached size is stale
 			drawableWidth = 0;
 			drawableHeight = 0;
@@ -1529,15 +1467,35 @@ public final class Emulator3D implements IGraphics3D {
 				initialized = false;
 
 				releaseContext();
-				unusedGLTextures.clear();
-				usedGLTextures.clear();
-				for (Image2D img : texturesTable.values()) {
-					img._setId(0);
-				}
+				clearTexturesOnFail();
 
 				bindM3GThread(w, h, true);
 			}
 		}
+	}
+
+	public Camera getCamera() {
+		return CameraCache.camera;
+	}
+
+	public Transform getCameraTransform() {
+		return CameraCache.invCam;
+	}
+
+	public Vector getLights() {
+		return LightsCache.m_lights;
+	}
+
+	public Vector getLightsTransform() {
+		return LightsCache.m_lightsTransform;
+	}
+
+	public boolean isXrayEnabled() {
+		return AppSettings.xrayView;
+	}
+
+	public int getTargetHeight() {
+		return targetHeight;
 	}
 
 	// m3g thread
