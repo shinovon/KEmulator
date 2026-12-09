@@ -352,12 +352,14 @@ public final class M3GViewUI implements MouseMoveListener, DisposeListener, KeyL
 		sceneLightItem.addSelectionListener(new SelectionAdapter() {
 			public void widgetSelected(SelectionEvent e) {
 				lightingMode = 0;
+				changeSelection = true;
 			}
 		});
 		(this.viewLightItem = new MenuItem(this.lightMenu, SWT.RADIO)).setText(UILocale.get("M3G_VIEW_LIGHT_VIEW", "Viewer Light"));
 		viewLightItem.addSelectionListener(new SelectionAdapter() {
 			public void widgetSelected(SelectionEvent e) {
 				lightingMode = 1;
+				changeSelection = true;
 			}
 		});
 		menuItem3.setMenu(this.lightMenu);
