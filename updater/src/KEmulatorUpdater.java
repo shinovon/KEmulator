@@ -4,7 +4,9 @@ Copyright (c) 2024-2026 Arman Jussupgaliyev
 import javax.swing.*;
 import java.awt.*;
 import java.io.*;
+import java.net.Authenticator;
 import java.net.HttpURLConnection;
+import java.net.PasswordAuthentication;
 import java.net.URL;
 import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
@@ -103,6 +105,14 @@ public class KEmulatorUpdater implements Runnable {
 						break;
 					}
 				}
+			}
+
+			if (System.getProperty("proxyUsername") != null && System.getProperty("proxyPassword") != null) {
+				Authenticator.setDefault(new Authenticator() {
+					public PasswordAuthentication getPasswordAuthentication() {
+						return new PasswordAuthentication(System.getProperty("proxyUsername"), System.getProperty("proxyPassword").toCharArray());
+					}
+				});
 			}
 			
 			if (currentVersion == 0 || type == null) {

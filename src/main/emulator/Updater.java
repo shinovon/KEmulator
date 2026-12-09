@@ -114,6 +114,22 @@ public class Updater {
 		ArrayList<String> cmd = new ArrayList<String>();
 		String javaHome = System.getProperty("java.home");
 		cmd.add(javaHome == null || javaHome.isEmpty() ? "java" : (javaHome + (!Utils.win ? "/bin/java" : "/bin/java.exe")));
+
+		if (Settings.proxyType != 0) {
+			if (Settings.proxyType == 2) {
+				cmd.add("-DsocksProxyHost=" + Settings.proxyHost);
+				cmd.add("-DsocksProxyPort=" + Settings.proxyPort);
+			} else if (Settings.proxyType == 1) {
+				cmd.add("-Dhttp.proxyHost=" + Settings.proxyHost);
+				cmd.add("-Dhttp.proxyPort=" + Settings.proxyPort);
+				if (Settings.proxyDomain != null && !Settings.proxyDomain.isEmpty()) {
+					cmd.add("-Dhttp.auth.ntlm.domain=" + Settings.proxyDomain);
+				}
+			}
+			if (Settings.proxyUser != null) cmd.add("-DproxyUsername=" + Settings.proxyUser);
+			if (Settings.proxyPass != null) cmd.add("-DproxyPassword=" + Settings.proxyPass);
+		}
+
 		cmd.add("-cp");
 		cmd.add(Emulator.getAbsolutePath() + File.separatorChar + "updater.jar");
 
