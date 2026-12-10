@@ -7,6 +7,12 @@ Fixed ambient light in M3G View
 Added http tracing
 Added hotkeys binding
 Removed DoJa support
+Removed built-in Nokia fonts
+Shortened window title
+Added Bluetooth permission in security settings
+Improved key mappings UI
+Fixed input dialogs softlock
+Reworked M3G View render engine
 
 $v2.22.1 [2026.11.20]
 Added JSR-82 Bluetooth emulation over LAN
