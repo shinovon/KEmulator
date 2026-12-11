@@ -19,8 +19,8 @@ fi
 REVISION=$(git describe --tags --always HEAD)
 printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
 
-rm -r ./build/kemnnmod
-rm -r ./build/kemnnx64
+rm -rf ./build/kemnnmod
+rm -rf ./build/kemnnx64
 mkdir build
 mkdir build/kemnnmod
 mkdir build/kemnnmod/lang
