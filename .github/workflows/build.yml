@@ -30,5 +30,10 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: KEmulator ZIP
-          path: build/kemnn*.zip
+          name: KEmulator win32
+          path: build/kemnnmod.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KEmulator multi-platform
+          path: build/kemnnx64.zip
