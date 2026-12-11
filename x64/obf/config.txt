@@ -1,13 +1,13 @@
--injars '.\..\..\home\KEmulator_x64.jar'
--outjars '.\KEmulator.jar'
+-injars './../../home/KEmulator_x64.jar'
+-outjars './KEmulator.jar'
 
--libraryjars 'C:\Progs\Java\jdk-1.8\jre\lib\rt.jar'
--libraryjars '..\..\home\swt-win32-x86.jar'
-#-libraryjars '..\..\home\m3g_stub.jar'
-#-libraryjars '..\..\home\micro3d_stub.jar'
+-libraryjars <java.home>/lib/rt.jar
+-libraryjars '../../home/swt-win32-x86.jar'
+#-libraryjars '../../home/m3g_stub.jar'
+#-libraryjars '../../home/micro3d_stub.jar'
 
 -target 1.8
--printmapping '.\mapping.txt'
+-printmapping './mapping.txt'
 -overloadaggressively
 #-keeppackagenames **
 -keepattributes SourceFile,LineNumberTable,Exceptions
