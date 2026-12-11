@@ -38,7 +38,6 @@ cp micro3d_dll.jar ../build/kemnnmod/
 cp micro3d_gl.jar ../build/kemnnmod/
 cp micro3d_sw.jar ../build/kemnnmod/
 cp KEmulator.bat ../build/kemnnmod/ #TODO: add windows exe to git
-#TODO: download and extract openjdk to ../build/kemnnmod/jre/
 
 cd ../win/obf || exit 1
 "$KEM_JDK"/bin/java -jar "$KEM_PROGUARD_JAR" @config.txt
@@ -79,6 +78,12 @@ cp KEmulator.jar ../../build/kemnnx64/KEmulator.jar
 # zip
 
 cd ../../build || exit 1
+
+#wget -O jdk.zip https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-win_i686.zip || exit 1 # FIXME
+unzip -d jdk jdk.zip || exit 1
+cp -r "jdk/zulu8.98.0.201-ca-jdk8.0.514-win_i686/jre/*" kemmnmod/jre/ || exit 1
+rm -r jdk
+
 zip -r -u kemnnmod.zip kemnnmod/*
 zip -r -u kemnnx64.zip kemnnx64/*
 7z a kemnnx64.zip kemnnx64/kemulator.sh -stm1
