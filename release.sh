@@ -1,7 +1,5 @@
 #!/bin/bash
 
-#TODO: add uei to git
-
 if [[ -z "$KEM_JDK" ]]; then
 KEM_JDK=/opt/jdk8u472-b08
 fi
@@ -10,18 +8,24 @@ if [[ -z "$KEM_PROGUARD_JAR" ]]; then
 KEM_PROGUARD_JAR=/opt/proguard6.2.2/lib/proguard.jar
 fi
 
-rm -r ./build/
+rm -r ./build/kemnnmod
+rm -r ./build/kemnnx64
 mkdir build
 mkdir build/kemnnmod
 mkdir build/kemnnmod/lang
-mkdir build/kemnnmod/jre
 mkdir build/kemnnmod/uei
+mkdir build/kemnnmod/jre
 mkdir build/kemnnx64
 mkdir build/kemnnx64/lang
 mkdir build/kemnnx64/uei
 mkdir build/kemnnx64/.package
 
-## win32
+REVISION=`git describe --tags --always HEAD`
+printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
+
+#TODO: add uei to git
+
+# win32
 
 cd home || exit 1
 
@@ -33,14 +37,14 @@ cp m3g_swerve.jar ../build/kemnnmod/
 cp micro3d_dll.jar ../build/kemnnmod/
 cp micro3d_gl.jar ../build/kemnnmod/
 cp micro3d_sw.jar ../build/kemnnmod/
-cp KEmulator.bat ../build/kemnnmod/
-#TODO: add windows exe to git
+cp KEmulator.bat ../build/kemnnmod/ #TODO: add windows exe to git
 #TODO: download and extract openjdk to ../build/kemnnmod/jre/
 
 cd ../win/obf || exit 1
 "$KEM_JDK"/bin/java -jar "$KEM_PROGUARD_JAR" @config.txt
 
 cp KEmulator.jar ../../build/kemnnmod/KEmulator.jar
+"$KEM_JDK"/bin/jar uf ../../build/kemnnmod/KEmulator.jar -C ../../src/main META-INF/version.mf
 
 # multi
 
@@ -70,6 +74,7 @@ cd ../x64/obf || exit 1
 "$KEM_JDK"/bin/java -jar "$KEM_PROGUARD_JAR" @config.txt
 
 cp KEmulator.jar ../../build/kemnnx64/KEmulator.jar
+"$KEM_JDK"/bin/jar uf ../../build/kemnnx64/KEmulator.jar -C ../../src/main META-INF/version.mf
 
 # zip
 
