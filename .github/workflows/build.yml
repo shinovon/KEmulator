@@ -22,11 +22,8 @@ jobs:
       - name: Download Proguard
         run: wget -O proguard.zip "https://nnproject.cc/dl/d/proguard.zip" && unzip proguard.zip && rm proguard.zip
 
-      - name: Compile
-        run: ./compile.sh
-
-      - name: Package
-        run: KEM_PROGUARD_JAR=$(pwd)/proguard/lib/proguard.jar ./release.sh
+      - name: Build
+        run: ./compile.sh && KEM_PROGUARD_JAR=$(pwd)/proguard/lib/proguard.jar ./release.sh
 
       - uses: actions/upload-artifact@v7
         with:

@@ -21,7 +21,6 @@ mkdir build/kemnnmod/uei
 mkdir build/kemnnx64
 mkdir build/kemnnx64/lang
 mkdir build/kemnnx64/uei
-mkdir build/kemnnx64/.package
 
 #TODO: add uei to git
 
@@ -59,7 +58,7 @@ cp jinput* ../build/kemnnx64/
 cp micro3d_sw.jar ../build/kemnnx64/
 cp micro3d_gl.jar ../build/kemnnx64/
 cp builder.jar ../build/kemnnx64/
-cp .package/* ../build/kemnnx64/.package/
+cp .package ../build/kemnnx64/
 
 dos2unix kemulator.sh
 chmod +x kemulator.sh

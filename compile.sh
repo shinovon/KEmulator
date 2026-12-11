@@ -59,6 +59,8 @@ find micro3d_sw/src -name "*.java" > build/sources.txt
 "$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_sw/src" -d "build/micro3d_sw" @build/sources.txt || exit 1
 "$KEM_JDK"jar cf build/micro3d_sw.jar -C build/micro3d_sw . || exit 1
 
+# TODO: builder.jar
+
 mkdir build/KEmulator_jar
 cp -r build/base/* build/KEmulator_jar/
 cp -r build/win/* build/KEmulator_jar/
@@ -86,7 +88,7 @@ cd ../..
 mkdir build/KEmulator_jar/META-INF
 cp -r src/main/META-INF/* build/KEmulator_jar/META-INF/
 
-"$KEM_JDK"jar cfm build/KEmulator.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_jar .
+"$KEM_JDK"jar cfm build/KEmulator.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_jar . || exit 1
 rm -r build/KEmulator_jar
 
 mkdir build/KEmulator_x64_jar
@@ -112,7 +114,7 @@ cd ../..
 mkdir build/KEmulator_x64_jar/META-INF
 cp -r src/main/META-INF/* build/KEmulator_x64_jar/META-INF/
 
-"$KEM_JDK"jar cfm build/KEmulator_x64.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_x64_jar .
+"$KEM_JDK"jar cfm build/KEmulator_x64.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_x64_jar . || exit 1
 rm -r build/KEmulator_x64_jar
 
 "$KEM_JDK"javac -source 1.8 -target 1.8 -sourcepath "uei_src" -d "build/uei" uei_src/EmulatorExe.java
