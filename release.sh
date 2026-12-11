@@ -8,6 +8,9 @@ if [[ -z "$KEM_PROGUARD_JAR" ]]; then
 KEM_PROGUARD_JAR=/opt/proguard6.2.2/lib/proguard.jar
 fi
 
+REVISION=$(git describe --tags --always HEAD)
+printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
+
 rm -r ./build/kemnnmod
 rm -r ./build/kemnnx64
 mkdir build
@@ -19,9 +22,6 @@ mkdir build/kemnnx64
 mkdir build/kemnnx64/lang
 mkdir build/kemnnx64/uei
 mkdir build/kemnnx64/.package
-
-REVISION=`git describe --tags --always HEAD`
-printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
 
 #TODO: add uei to git
 

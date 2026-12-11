@@ -4,13 +4,11 @@ if [[ -z "$KEM_JDK" ]]; then
 KEM_JDK=/opt/jdk8u472-b08
 fi
 
+REVISION=$(git describe --tags --always HEAD)
+printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
+
 rm -r ./build/
 mkdir build
-
-# compile
-
-REVISION=`git describe --tags --always HEAD`
-printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
 
 CLASSPATH=lib/asm-all-5.2.jar:lib/jinput.jar:lib/jna-5.7.0.jar:lib/jna-platform-5.7.0.jar:lib/jutils.jar:lib/lwjgl.jar:lib/lwjgl3-swt-common.jar:lib/lwjgl-glfw.jar:lib/lwjgl-opengl.jar:lib/vlcj-4.7.3.jar:lib/vlcj-native-4.7.0.jar:lib/zip.jar:home/swt-win32-x86.jar
 
@@ -50,6 +48,7 @@ find m3g_lwjgl/src -name "*.java" > build/sources.txt
 
 find m3g_swerve/src -name "*.java" > build/sources.txt
 "$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "m3g_swerve/src" -d "build/m3g_swerve" @build/sources.txt
+"$KEM_JDK"/bin/jar cf build/m3g_swerve.jar -C build/m3g_swerve .
 
 find micro3d_dll/src -name "*.java" > build/sources.txt
 "$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_dll/src" -d "build/micro3d_dll" @build/sources.txt
@@ -67,8 +66,6 @@ mkdir build/KEmulator_jar
 cp -r build/base/* build/KEmulator_jar/
 cp -r build/win/* build/KEmulator_jar/
 cp -r src/res/* build/KEmulator_jar/
-mkdir build/KEmulator_jar/META-INF
-cp -r src/main/META-INF/* build/KEmulator_jar/META-INF/
 cp src/media/emulator/javazoom/jl/decoder/*.ser build/KEmulator_jar/emulator/javazoom/jl/decoder/
 cd build/KEmulator_jar || exit 1
 jar xf ../../lib/asm-all-5.2.jar
@@ -89,6 +86,8 @@ jar xf ../../home/lwjgl-natives-windows-x86.jar
 jar xf ../../home/lwjgl-opengl-natives-windows-x86.jar
 jar xf ../../home/lwjgl-glfw-natives-windows-x86.jar
 cd ../..
+mkdir build/KEmulator_jar/META-INF
+cp -r src/main/META-INF/* build/KEmulator_jar/META-INF/
 
 "$KEM_JDK"/bin/jar cfm build/KEmulator.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_jar .
 rm -r build/KEmulator_jar
@@ -98,8 +97,6 @@ cp -r build/base/* build/KEmulator_x64_jar/
 cp -r build/x64/* build/KEmulator_x64_jar/
 cp -r build/m3g_lwjgl/* build/KEmulator_x64_jar/
 cp -r src/res/* build/KEmulator_x64_jar/
-mkdir build/KEmulator_x64_jar/META-INF
-cp -r src/main/META-INF/* build/KEmulator_x64_jar/META-INF/
 cp src/media/emulator/javazoom/jl/decoder/*.ser build/KEmulator_x64_jar/emulator/javazoom/jl/decoder/
 cd build/KEmulator_x64_jar || exit 1
 jar xf ../../lib/asm-all-5.2.jar
@@ -115,6 +112,8 @@ jar xf ../../lib/vlcj-4.7.3.jar
 jar xf ../../lib/vlcj-natives-4.7.0.jar
 jar xf ../../lib/zip.jar
 cd ../..
+mkdir build/KEmulator_x64_jar/META-INF
+cp -r src/main/META-INF/* build/KEmulator_x64_jar/META-INF/
 
 "$KEM_JDK"/bin/jar cfm build/KEmulator_x64.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_x64_jar .
 rm -r build/KEmulator_x64_jar
