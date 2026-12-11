@@ -87,8 +87,7 @@ cp KEmulator.jar ../../build/kemnnx64/KEmulator.jar
 
 cd ../../build || exit 1
 
-curl -o jdk.zip https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-win_i686.zip || exit 1
-unzip -d jdk jdk.zip || rm -rf jdk; exit 1
+unzip -d jdk jdk.zip || (curl -o jdk.zip https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-win_i686.zip && unzip -d jdk jdk.zip) || rm -rf jdk; exit 1
 cp -r "jdk/zulu8.98.0.201-ca-jdk8.0.514-win_i686/jre" kemnnmod/ || rm -rf jdk; exit 1
 rm -rf jdk
 
