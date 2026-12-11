@@ -1,16 +1,8 @@
 #!/bin/bash
 
-if [[ -z "$KEM_JDK" ]]; then
-  if [[ "$MSYSTEM" == "MINGW64" ]]; then
-    KEM_JDK=/c/Progs/Java/jdk1.8
-  else
-    KEM_JDK=/opt/jdk8u472-b08
-  fi
-fi
-
 if [[ -z "$KEM_PROGUARD_JAR" ]]; then
   if [[ "$MSYSTEM" == "MINGW64" ]]; then
-      KEM_JDK=/c/Progs/proguard6.2.2/lib/proguard.jar
+      KEM_PROGUARD_JAR=/c/Progs/proguard6.2.2/lib/proguard.jar
     else
       KEM_PROGUARD_JAR=/opt/proguard6.2.2/lib/proguard.jar
     fi
@@ -18,6 +10,7 @@ fi
 
 REVISION=$(git describe --tags --always HEAD)
 printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
+unix2dos src/main/META-INF/version.mf
 
 rm -rf ./build/kemnnmod
 rm -rf ./build/kemnnx64
@@ -48,10 +41,10 @@ cp KEmulator.bat ../build/kemnnmod/ #TODO: add windows exe to git
 rm ../build/kemnnmod/M7*.dll
 
 cd ../win/obf || exit 1
-"$KEM_JDK"/bin/java -jar "$KEM_PROGUARD_JAR" @config.txt
+"$KEM_JDK"java -jar "$KEM_PROGUARD_JAR" @config.txt
 
 cp KEmulator.jar ../../build/kemnnmod/KEmulator.jar
-"$KEM_JDK"/bin/jar uf ../../build/kemnnmod/KEmulator.jar -C ../../src/main META-INF/version.mf
+"$KEM_JDK"jar uf ../../build/kemnnmod/KEmulator.jar -C ../../src/main META-INF/version.mf
 
 # multi
 
@@ -78,18 +71,18 @@ cp builder.sh ../build/kemnnx64/
 cp KEmulator.bat ../build/kemnnx64/
 
 cd ../x64/obf || exit 1
-"$KEM_JDK"/bin/java -jar "$KEM_PROGUARD_JAR" @config.txt
+"$KEM_JDK"java -jar "$KEM_PROGUARD_JAR" @config.txt
 
 cp KEmulator.jar ../../build/kemnnx64/KEmulator.jar
-"$KEM_JDK"/bin/jar uf ../../build/kemnnx64/KEmulator.jar -C ../../src/main META-INF/version.mf
+"$KEM_JDK"jar uf ../../build/kemnnx64/KEmulator.jar -C ../../src/main META-INF/version.mf
 
 # zip
 
 cd ../../build || exit 1
 
 rm -rf jdk
-unzip -d jdk jdk.zip || (curl -o jdk.zip https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-win_i686.zip && unzip -d jdk jdk.zip) || rm -rf jdk; exit 1
-cp -r "jdk/zulu8.98.0.201-ca-jdk8.0.514-win_i686/jre" kemnnmod/ || rm -rf jdk; exit 1
+unzip -d jdk jdk.zip || (curl -o jdk.zip https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-win_i686.zip && unzip -d jdk jdk.zip) || exit 1
+cp -r "jdk/zulu8.98.0.201-ca-jdk8.0.514-win_i686/jre" kemnnmod/ || exit 1
 rm -rf jdk
 
 zip -r -u kemnnmod.zip kemnnmod/*

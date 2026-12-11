@@ -1,15 +1,8 @@
 #!/bin/bash
 
-if [[ -z "$KEM_JDK" ]]; then
-  if [[ "$MSYSTEM" == "MINGW64" ]]; then
-    KEM_JDK=/c/Progs/Java/jdk1.8
-  else
-    KEM_JDK=/opt/jdk8u472-b08
-  fi
-fi
-
 REVISION=$(git describe --tags --always HEAD)
 printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
+unix2dos src/main/META-INF/version.mf
 
 rm -rf ./build/
 mkdir build
@@ -35,36 +28,36 @@ find src/oem -name "*.java" >> build/sources.txt
 find src/nnapi -name "*.java" >> build/sources.txt
 find m3g_lwjgl/src -name "*.java" >> build/sources.txt
 find micro3d_gl/src -name "*.java" >> build/sources.txt
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH" -sourcepath "src/main:src/midp:src/3d:src/media:src/nokia:src/oem:src/nnapi:m3g_lwjgl/src:m3g_gl/src" -d "build/base" @build/sources.txt
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH" -sourcepath "src/main:src/midp:src/3d:src/media:src/nokia:src/oem:src/nnapi:m3g_lwjgl/src:m3g_gl/src" -d "build/base" @build/sources.txt || exit 1
 
 rm -r build/base/com/mascotcapsule/
 rm -r build/base/javax/microedition/m3g/
 
 find win/src -name "*.java" > build/sources.txt
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "win/src" -d "build/win" @build/sources.txt
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "win/src" -d "build/win" @build/sources.txt || exit 1
 
 find x64/src -name "*.java" > build/sources.txt
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "x64/src" -d "build/x64" @build/sources.txt
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "x64/src" -d "build/x64" @build/sources.txt || exit 1
 
 find m3g_lwjgl/src -name "*.java" > build/sources.txt
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "m3g_lwjgl/src" -d "build/m3g_lwjgl" @build/sources.txt
-"$KEM_JDK"/bin/jar cf build/m3g_lwjgl.jar -C build/m3g_lwjgl .
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "m3g_lwjgl/src" -d "build/m3g_lwjgl" @build/sources.txt || exit 1
+"$KEM_JDK"jar cf build/m3g_lwjgl.jar -C build/m3g_lwjgl . || exit 1
 
 find m3g_swerve/src -name "*.java" > build/sources.txt
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "m3g_swerve/src" -d "build/m3g_swerve" @build/sources.txt
-"$KEM_JDK"/bin/jar cf build/m3g_swerve.jar -C build/m3g_swerve .
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "m3g_swerve/src" -d "build/m3g_swerve" @build/sources.txt || exit 1
+"$KEM_JDK"jar cf build/m3g_swerve.jar -C build/m3g_swerve . || exit 1
 
 find micro3d_dll/src -name "*.java" > build/sources.txt
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_dll/src" -d "build/micro3d_dll" @build/sources.txt
-"$KEM_JDK"/bin/jar cf build/micro3d_dll.jar -C build/micro3d_dll .
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_dll/src" -d "build/micro3d_dll" @build/sources.txt || exit 1
+"$KEM_JDK"jar cf build/micro3d_dll.jar -C build/micro3d_dll . || exit 1
 
 find micro3d_gl/src -name "*.java" > build/sources.txt
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_gl/src" -d "build/micro3d_gl" @build/sources.txt
-"$KEM_JDK"/bin/jar cf build/micro3d_gl.jar -C build/micro3d_gl .
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_gl/src" -d "build/micro3d_gl" @build/sources.txt || exit 1
+"$KEM_JDK"jar cf build/micro3d_gl.jar -C build/micro3d_gl . || exit 1
 
 find micro3d_sw/src -name "*.java" > build/sources.txt
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_sw/src" -d "build/micro3d_sw" @build/sources.txt
-"$KEM_JDK"/bin/jar cf build/micro3d_sw.jar -C build/micro3d_sw .
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_sw/src" -d "build/micro3d_sw" @build/sources.txt || exit 1
+"$KEM_JDK"jar cf build/micro3d_sw.jar -C build/micro3d_sw . || exit 1
 
 mkdir build/KEmulator_jar
 cp -r build/base/* build/KEmulator_jar/
@@ -93,7 +86,7 @@ cd ../..
 mkdir build/KEmulator_jar/META-INF
 cp -r src/main/META-INF/* build/KEmulator_jar/META-INF/
 
-"$KEM_JDK"/bin/jar cfm build/KEmulator.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_jar .
+"$KEM_JDK"jar cfm build/KEmulator.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_jar .
 rm -r build/KEmulator_jar
 
 mkdir build/KEmulator_x64_jar
@@ -119,11 +112,11 @@ cd ../..
 mkdir build/KEmulator_x64_jar/META-INF
 cp -r src/main/META-INF/* build/KEmulator_x64_jar/META-INF/
 
-"$KEM_JDK"/bin/jar cfm build/KEmulator_x64.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_x64_jar .
+"$KEM_JDK"jar cfm build/KEmulator_x64.jar src/main/META-INF/MANIFEST.MF -C build/KEmulator_x64_jar .
 rm -r build/KEmulator_x64_jar
 
-"$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -sourcepath "uei_src" -d "build/uei" uei_src/EmulatorExe.java
-"$KEM_JDK"/bin/jar cf build/emulator.jar -C build/uei .
+"$KEM_JDK"javac -source 1.8 -target 1.8 -sourcepath "uei_src" -d "build/uei" uei_src/EmulatorExe.java
+"$KEM_JDK"jar cf build/emulator.jar -C build/uei .
 
 rm build/sources.txt
 
