@@ -1,0 +1,34 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download Java 8
+        run: |
+          sudo apt-get update && sudo apt-get install -y openjdk-8-jdk-headless 7zip dos2unix
+          sudo update-alternatives --set java /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+          sudo update-alternatives --set javac /usr/lib/jvm/java-8-openjdk-amd64/bin/javac
+          sudo update-alternatives --set jar /usr/lib/jvm/java-8-openjdk-amd64/bin/jar
+
+      - name: Download Proguard
+        run: wget -O proguard.zip "https://nnproject.cc/dl/d/proguard.zip" && unzip proguard.zip && rm proguard.zip
+
+      - name: Compile
+        run: ./compile.sh
+
+      - name: Package
+        run: KEM_PROGUARD_JAR=$(pwd)/proguard/lib/proguard.jar ./release.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KEmulator ZIP
+          path: build/kemnn*.zip
