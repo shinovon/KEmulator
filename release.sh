@@ -58,7 +58,7 @@ cp jinput* ../build/kemnnx64/
 cp micro3d_sw.jar ../build/kemnnx64/
 cp micro3d_gl.jar ../build/kemnnx64/
 cp builder.jar ../build/kemnnx64/
-cp .package ../build/kemnnx64/
+cp -r .package ../build/kemnnx64/
 
 dos2unix kemulator.sh
 chmod +x kemulator.sh
