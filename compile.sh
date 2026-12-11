@@ -1,13 +1,17 @@
 #!/bin/bash
 
 if [[ -z "$KEM_JDK" ]]; then
-KEM_JDK=/opt/jdk8u472-b08
+  if [[ "$MSYSTEM" == "MINGW64" ]]; then
+    KEM_JDK=/c/Progs/Java/jdk1.8
+  else
+    KEM_JDK=/opt/jdk8u472-b08
+  fi
 fi
 
 REVISION=$(git describe --tags --always HEAD)
 printf "Manifest-Version: 1.0\r\nGit-Revision: $REVISION\r\n\r\n" > src/main/META-INF/version.mf
 
-rm -r ./build/
+rm -rf ./build/
 mkdir build
 
 CLASSPATH=lib/asm-all-5.2.jar:lib/jinput.jar:lib/jna-5.7.0.jar:lib/jna-platform-5.7.0.jar:lib/jutils.jar:lib/lwjgl.jar:lib/lwjgl3-swt-common.jar:lib/lwjgl-glfw.jar:lib/lwjgl-opengl.jar:lib/vlcj-4.7.3.jar:lib/vlcj-native-4.7.0.jar:lib/zip.jar:home/swt-win32-x86.jar
@@ -121,7 +125,7 @@ rm -r build/KEmulator_x64_jar
 "$KEM_JDK"/bin/javac -source 1.8 -target 1.8 -sourcepath "uei_src" -d "build/uei" uei_src/EmulatorExe.java
 "$KEM_JDK"/bin/jar cf build/emulator.jar -C build/uei .
 
-rm sources.txt
+rm build/sources.txt
 
 cp build/KEmulator.jar home/KEmulator.jar
 cp build/KEmulator_x64.jar home/KEmulator_x64.jar

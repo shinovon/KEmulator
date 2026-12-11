@@ -1,11 +1,19 @@
 #!/bin/bash
 
 if [[ -z "$KEM_JDK" ]]; then
-KEM_JDK=/opt/jdk8u472-b08
+  if [[ "$MSYSTEM" == "MINGW64" ]]; then
+    KEM_JDK=/c/Progs/Java/jdk1.8
+  else
+    KEM_JDK=/opt/jdk8u472-b08
+  fi
 fi
 
 if [[ -z "$KEM_PROGUARD_JAR" ]]; then
-KEM_PROGUARD_JAR=/opt/proguard6.2.2/lib/proguard.jar
+  if [[ "$MSYSTEM" == "MINGW64" ]]; then
+      KEM_JDK=/c/Progs/proguard6.2.2/lib/proguard.jar
+    else
+      KEM_PROGUARD_JAR=/opt/proguard6.2.2/lib/proguard.jar
+    fi
 fi
 
 REVISION=$(git describe --tags --always HEAD)
@@ -17,7 +25,6 @@ mkdir build
 mkdir build/kemnnmod
 mkdir build/kemnnmod/lang
 mkdir build/kemnnmod/uei
-mkdir build/kemnnmod/jre
 mkdir build/kemnnx64
 mkdir build/kemnnx64/lang
 mkdir build/kemnnx64/uei
@@ -38,6 +45,7 @@ cp micro3d_dll.jar ../build/kemnnmod/
 cp micro3d_gl.jar ../build/kemnnmod/
 cp micro3d_sw.jar ../build/kemnnmod/
 cp KEmulator.bat ../build/kemnnmod/ #TODO: add windows exe to git
+rm ../build/kemnnmod/M7*.dll
 
 cd ../win/obf || exit 1
 "$KEM_JDK"/bin/java -jar "$KEM_PROGUARD_JAR" @config.txt
@@ -79,10 +87,10 @@ cp KEmulator.jar ../../build/kemnnx64/KEmulator.jar
 
 cd ../../build || exit 1
 
-#wget -O jdk.zip https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-win_i686.zip || exit 1 # FIXME
-unzip -d jdk jdk.zip || exit 1
-cp -r "jdk/zulu8.98.0.201-ca-jdk8.0.514-win_i686/jre/*" kemmnmod/jre/ || exit 1
-rm -r jdk
+curl -o jdk.zip https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-win_i686.zip || exit 1
+unzip -d jdk jdk.zip || rm -rf jdk; exit 1
+cp -r "jdk/zulu8.98.0.201-ca-jdk8.0.514-win_i686/jre" kemnnmod/ || rm -rf jdk; exit 1
+rm -rf jdk
 
 zip -r -u kemnnmod.zip kemnnmod/*
 zip -r -u kemnnx64.zip kemnnx64/*
