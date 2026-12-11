@@ -52,10 +52,9 @@ Graphics card:
 ## Building in IntelliJ IDEA
 
 ### Importing project
-- Install Ant plugin
 - Open repository root as project in IDEA
 ### Building
-- Build artifacts: `KEmulator_win`, `KEmulator_x64`, `m3g_lwjgl`, `m3g_swerve`, `micro3d_dll`, `micro3d_gl`
+- Build artifacts: `KEmulator_win`, `KEmulator_x64`, `m3g_lwjgl`, `m3g_swerve`, `micro3d_dll`, `micro3d_gl`, `micro3d_sw`
 
 ## Building in Eclipse IDE
 
