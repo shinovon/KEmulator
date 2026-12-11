@@ -203,7 +203,7 @@ public class EmulatorExe {
 			cmd.add("java.desktop/com.sun.media.sound=ALL-UNNAMED");
 			cmd.add("--add-opens");
 			cmd.add("java.desktop/javax.sound.midi=ALL-UNNAMED");
-			if (Utils.isJava17()) {
+			if (getJavaVersionMajor() >= 17) {
 				cmd.add("--enable-native-access=ALL-UNNAMED");
 				cmd.add("-XX:+UseZGC");
 			}
