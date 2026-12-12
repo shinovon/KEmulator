@@ -583,11 +583,11 @@ public final class M3GViewUI implements MouseMoveListener, DisposeListener, KeyL
 	private void initCanvas() {
 		GridData layoutData = new GridData(SWT.FILL, SWT.FILL, true, true);
 		try {
-			canvas = GLCanvasUtil.initGLCanvas(canvasPanel, SWT.BORDER | SWT.NO_BACKGROUND, 1);
+			canvas = GLCanvasUtil.initGLCanvas(canvasPanel, SWT.BORDER | SWT.NO_BACKGROUND | SWT.DOUBLE_BUFFERED, 1);
 		} catch (Throwable e) {
 			e.printStackTrace();
 			if (canvas != null) canvas.dispose();
-			canvas = new Canvas(this.canvasPanel, SWT.BORDER | SWT.NO_BACKGROUND);
+			canvas = new Canvas(this.canvasPanel, SWT.BORDER | SWT.NO_BACKGROUND | SWT.DOUBLE_BUFFERED);
 		}
 		if (Utils.win) {
 			poller = new Win32KeyboardPoller((EmulatorScreen) Emulator.getEmulator().getScreen());
