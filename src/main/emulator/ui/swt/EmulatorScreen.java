@@ -1988,6 +1988,7 @@ public final class EmulatorScreen implements
 	}
 
 	public void showCommandsList(final Vector<TargetedCommand> cmds, CommandsMenuPosition target, int tx, int ty) {
+		pressedKeys.removeElement(AppSettings.leftSoftKey);
 		display.syncExec(() -> {
 			SelectionListener listener = new SelectionListener() {
 				@Override
