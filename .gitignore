@@ -39,3 +39,4 @@ micro3d_*.jar
 KEmulator_x64.jar
 kemulator-debug.jar
 version.mf
+*.tmp
