@@ -277,7 +277,7 @@ public final class MediaUtils {
 					case export: {
 						try {
 							byte[] b = playerImpl.getData();
-							String s = "audio" + playerImpl.getExportName();
+							String s = playerImpl.getExportName();
 							if (b != null) {
 								exportAudio(b, s);
 								Emulator.getEmulator().getScreen().showMessage("Saved: " + s);
