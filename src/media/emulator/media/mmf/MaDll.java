@@ -215,6 +215,10 @@ public class MaDll {
 	public static final int STATE_PLAYING = 4;
 	public static final int STATE_PAUSED = 5;
 
+	public int getMode() {
+		return mode;
+	}
+
 	public synchronized void init() {
 		if (EmuBuf != 0) {
 			Native.free(EmuBuf);

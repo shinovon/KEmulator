@@ -1041,9 +1041,11 @@ public class PlayerImpl implements Player, Runnable, LineListener, MetaEventList
 		if (sequence instanceof Clip)
 			return "JVM clip";
 		if (sequence instanceof emulator.javazoom.jl.player.Player)
-			return "javazoom";
-		if (sequence instanceof MaDll)
-			return "SMAF";
+			return "JLayer MPEG";
+		if (sequence instanceof MaDll) {
+			int mode = ((MaDll) sequence).getMode();
+			return "SMAF " + (mode == MaDll.MODE_MA3 ? "MA-3" : mode == MaDll.MODE_MA5 ? "MA-5" : "MA-7");
+		}
 		return "MMAPI/unknown";
 	}
 
