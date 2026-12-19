@@ -47,13 +47,13 @@ public final class MediaUtils {
 		} else if (o instanceof AudioClip) {
 			switch (((AudioClip) o).getStatus()) {
 				case 1: {
-					return "SOUND_PLAY";
+					return "STATUS_PLAY";
 				}
 				case 2: {
-					return "SOUND_PAUSE";
+					return "STATUS_PAUSE";
 				}
 				case 0: {
-					return "SOUND_STOP";
+					return "STATUS_STOP";
 				}
 				default: {
 					return "INVALID STATE";
