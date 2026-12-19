@@ -18,6 +18,7 @@ mkdir build/micro3d_dll
 mkdir build/micro3d_gl
 mkdir build/micro3d_sw
 mkdir build/uei
+mkdir build/builder
 
 find src/main -name "*.java" > build/sources.txt
 find src/midp -name "*.java" >> build/sources.txt
@@ -59,7 +60,9 @@ find micro3d_sw/src -name "*.java" > build/sources.txt
 "$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "micro3d_sw/src" -d "build/micro3d_sw" @build/sources.txt || exit 1
 "$KEM_JDK"jar cf build/micro3d_sw.jar -C build/micro3d_sw . || exit 1
 
-# TODO: builder.jar
+find builder/src -name "*.java" > build/sources.txt
+"$KEM_JDK"javac -source 1.8 -target 1.8 -classpath "$CLASSPATH:build/base" -sourcepath "builder/src" -d "build/builder" @build/sources.txt || exit 1
+"$KEM_JDK"jar cfm build/builder.jar builder/src/META-INF/MANIFEST.MF -C build/builder . || exit 1
 
 mkdir build/KEmulator_jar
 cp -r build/base/* build/KEmulator_jar/
@@ -126,3 +129,5 @@ cp build/KEmulator.jar home/KEmulator.jar
 cp build/KEmulator_x64.jar home/KEmulator_x64.jar
 cp build/micro3d_*.jar home/
 cp build/m3g_*.jar home/
+cp build/builder.jar home/
+cp build/emulator.jar home/uei/

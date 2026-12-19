@@ -37,6 +37,7 @@ cp micro3d_dll.jar ../build/kemnnmod/
 cp micro3d_gl.jar ../build/kemnnmod/
 cp micro3d_sw.jar ../build/kemnnmod/
 cp KEmulator.bat ../build/kemnnmod/ #TODO: add windows exe to git
+cp uei/emulator.jar ../build/kemnnmod/uei/
 rm ../build/kemnnmod/M7*.dll
 
 cd ../win/obf || exit 1
@@ -58,16 +59,20 @@ cp jinput* ../build/kemnnx64/
 cp micro3d_sw.jar ../build/kemnnx64/
 cp micro3d_gl.jar ../build/kemnnx64/
 cp builder.jar ../build/kemnnx64/
+cp uei/emulator.jar ../build/kemnnx64/uei/
 cp -r .package ../build/kemnnx64/
 
 dos2unix kemulator.sh
 chmod +x kemulator.sh
 dos2unix builder.sh
 chmod +x builder.sh
+dos2unix uei/emulator
+chmod +x uei/emulator
 
 cp kemulator.sh ../build/kemnnx64/
 cp builder.sh ../build/kemnnx64/
 cp KEmulator.bat ../build/kemnnx64/
+cp uei/emulator ../build/kemnnx64/uei/
 
 cd ../x64/obf || exit 1
 "$KEM_JDK"java -jar "$KEM_PROGUARD_JAR" @config.txt
@@ -86,7 +91,5 @@ rm -rf jdk
 
 zip -r -u kemnnmod.zip kemnnmod/*
 zip -r -u kemnnx64.zip kemnnx64/*
-7z a kemnnx64.zip kemnnx64/kemulator.sh -stm1
-7z a kemnnx64.zip kemnnx64/builder.sh -stm1
 
 
