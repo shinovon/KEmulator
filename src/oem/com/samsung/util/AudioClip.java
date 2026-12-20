@@ -38,15 +38,14 @@ public class AudioClip {
 	public AudioClip(int type, String s) throws IOException {
 		ByteArrayOutputStream baos = new ByteArrayOutputStream();
 		try (InputStream is = ResourceManager.getResourceAsStream(s)) {
+			if (is == null) throw new IOException(s);
 			byte[] b = new byte[512];
 			while (is.available() > 0) {
 				int n2 = is.read(b);
 				baos.write(b, 0, n2);
 			}
 		}
-		byte[] t = new byte[baos.size()];
-		java.lang.System.arraycopy(baos.toByteArray(), 0, t, 0, t.length);
-		this.init(t, type);
+		this.init(baos.toByteArray(), type);
 	}
 
 	private void init(byte[] b, int type) {
