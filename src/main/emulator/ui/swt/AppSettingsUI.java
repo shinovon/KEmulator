@@ -85,6 +85,10 @@ public class AppSettingsUI {
 	private Button startAppOnResumeCheck;
 	private Button m3gThreadCheck;
 	private Button preloadResourcesCheck;
+	private Button patchYieldResourcesCheck;
+	private Button ignoreGcResourcesCheck;
+	private Button ignoreSleepResourcesCheck;
+	private Button applySpeedToSleepResourcesCheck;
 	private CTabFolder tabFolder;
 
 	public AppSettingsUI() {
@@ -532,6 +536,26 @@ public class AppSettingsUI {
 		preloadResourcesCheck.setText("Preload resources");
 		preloadResourcesCheck.setSelection(AppSettings.preloadResources);
 
+		patchYieldResourcesCheck = new Button(grpTweaks, SWT.CHECK);
+		patchYieldResourcesCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		patchYieldResourcesCheck.setText("Replace Thread.yield() to Thread.sleep(1)");
+		patchYieldResourcesCheck.setSelection(AppSettings.patchYield);
+
+		ignoreGcResourcesCheck = new Button(grpTweaks, SWT.CHECK);
+		ignoreGcResourcesCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		ignoreGcResourcesCheck.setText("Ignore System.gc() calls");
+		ignoreGcResourcesCheck.setSelection(AppSettings.ignoreGc);
+
+		ignoreSleepResourcesCheck = new Button(grpTweaks, SWT.CHECK);
+		ignoreSleepResourcesCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		ignoreSleepResourcesCheck.setText("Ignore Thread.sleep() calls");
+		ignoreSleepResourcesCheck.setSelection(AppSettings.ignoreSleep);
+
+		applySpeedToSleepResourcesCheck = new Button(grpTweaks, SWT.CHECK);
+		applySpeedToSleepResourcesCheck.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		applySpeedToSleepResourcesCheck.setText("Apply speed modifier to Thread.sleep() calls");
+		applySpeedToSleepResourcesCheck.setSelection(AppSettings.applySpeedToSleep);
+
 		composite_9.setSize(composite_9.computeSize(SWT.DEFAULT, SWT.DEFAULT));
 		scrolledComposite_2.setContent(composite_9);
 		scrolledComposite_2.setMinSize(composite_9.computeSize(SWT.DEFAULT, SWT.DEFAULT));
@@ -881,6 +905,10 @@ public class AppSettingsUI {
 			AppSettings.asyncFlush = asyncFlushCheck.getSelection();
 			AppSettings.startAppOnResume = startAppOnResumeCheck.getSelection();
 			AppSettings.preloadResources = preloadResourcesCheck.getSelection();
+			AppSettings.patchYield = patchYieldResourcesCheck.getSelection();
+			AppSettings.ignoreGc = ignoreGcResourcesCheck.getSelection();
+			AppSettings.ignoreSleep = ignoreSleepResourcesCheck.getSelection();
+			AppSettings.applySpeedToSleep = applySpeedToSleepResourcesCheck.getSelection();
 		}
 
 		// 3d tab

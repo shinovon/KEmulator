@@ -552,9 +552,13 @@ public class AppSettings {
 		AppSettings.set("MotorolaSoftKeyFix", motorolaSoftKeyFix);
 		AppSettings.set("KeyPressOnRepeat", keyPressOnRepeat);
 		AppSettings.set("SynchronizeKeyEvents", synchronizeKeyEvents);
-		AppSettings.set("PreloadResources", preloadResources);
 		AppSettings.set("AsyncFlush", asyncFlush);
 		AppSettings.set("StartAppOnResume", startAppOnResume);
+		AppSettings.set("PreloadResources", preloadResources);
+		AppSettings.set("PatchYield", patchYield);
+		AppSettings.set("IgnoreGC", ignoreGc);
+		AppSettings.set("IgnoreSleep", ignoreSleep);
+		AppSettings.set("ApplySpeedToSleep", applySpeedToSleep);
 
 		AppSettings.set("M3GIgnoreOverwrite", m3gIgnoreOverwrite);
 		AppSettings.set("M3GForcePerspectiveCorrection", m3gForcePerspectiveCorrection);

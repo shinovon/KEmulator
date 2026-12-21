@@ -1862,7 +1862,7 @@ public final class Property implements IProperty, SelectionListener {
 
 		if (!Emulator.isMultiplatform()) {
 			maMidiCheck = new Button(mediaGroup, SWT.CHECK);
-			maMidiCheck.setText("Use MA-3/5 emulator for MIDI playback (experimental)");
+			maMidiCheck.setText("Use MA-3/5 emulator for MIDI playback");
 			maMidiCheck.setLayoutData(fillHor5);
 			maMidiCheck.setSelection(Settings.maMidi);
 		}
