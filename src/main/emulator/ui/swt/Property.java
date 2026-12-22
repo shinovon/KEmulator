@@ -20,6 +20,8 @@ import org.eclipse.swt.events.*;
 import org.eclipse.swt.graphics.Font;
 import org.eclipse.swt.graphics.FontData;
 import org.eclipse.swt.graphics.Image;
+import org.eclipse.swt.graphics.Point;
+import org.eclipse.swt.graphics.Rectangle;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.*;
@@ -258,7 +260,7 @@ public final class Property implements IProperty, SelectionListener {
 		display = parent.getDisplay();
 		this.createSettingsShell(parent);
 		this.settingsShell.pack();
-		this.settingsShell.setSize(420, this.settingsShell.getSize().y);
+		this.settingsShell.setSize(600, this.settingsShell.getSize().y);
 		systemScrollComp.setMinHeight(systemComp.computeSize(-1, -1).y);
 		
 		systemScrollComp.setExpandVertical(true);
@@ -269,7 +271,15 @@ public final class Property implements IProperty, SelectionListener {
 		hotkeysComp.setMinHeight(hotkeysContent.computeSize(-1, -1).y);
 		hotkeysComp.setExpandVertical(true);
 
-		this.settingsShell.setLocation(parent.getLocation().x + (parent.getSize().x - this.settingsShell.getSize().x >> 1), parent.getLocation().y + (parent.getSize().y - this.settingsShell.getSize().y >> 1));
+		Point parentLocation = parent.getLocation();
+		Point parentSize = parent.getSize();
+		Point settingsSize = this.settingsShell.getSize();
+		Rectangle monitorArea = parent.getMonitor().getClientArea();
+		int settingsX = parentLocation.x + ((parentSize.x - settingsSize.x) >> 1);
+		int settingsY = parentLocation.y + ((parentSize.y - settingsSize.y) >> 1);
+		settingsX = Math.max(monitorArea.x, Math.min(settingsX, monitorArea.x + monitorArea.width - settingsSize.x));
+		settingsY = Math.max(monitorArea.y, Math.min(settingsY, monitorArea.y + monitorArea.height - settingsSize.y));
+		this.settingsShell.setLocation(settingsX, settingsY);
 		this.settingsShell.open();
 		while (!this.settingsShell.isDisposed()) {
 			if (!Property.display.readAndDispatch()) {
@@ -1042,165 +1052,26 @@ public final class Property implements IProperty, SelectionListener {
 	}
 
 	private void setupKeyMapComp() {
-		final GridData layoutData = new GridData();
-		(layoutData).horizontalAlignment = GridData.FILL;
-		layoutData.verticalAlignment = GridData.CENTER;
-		final GridData layoutData2 = new GridData();
-		(layoutData2).grabExcessHorizontalSpace = true;
-		layoutData2.verticalAlignment = GridData.CENTER;
-		layoutData2.horizontalAlignment = GridData.FILL;
-		final GridData layoutData3 = new GridData();
-		(layoutData3).grabExcessHorizontalSpace = false;
-		layoutData3.verticalAlignment = GridData.CENTER;
-		layoutData3.horizontalAlignment = GridData.FILL;
-		final GridData layoutData4 = new GridData();
-		(layoutData4).grabExcessHorizontalSpace = false;
-		layoutData4.verticalAlignment = GridData.CENTER;
-		layoutData4.horizontalAlignment = GridData.FILL;
-		final GridData layoutData5 = new GridData();
-		(layoutData5).grabExcessHorizontalSpace = false;
-		layoutData5.verticalAlignment = GridData.CENTER;
-		layoutData5.horizontalAlignment = GridData.FILL;
-		final GridData layoutData6 = new GridData();
-		(layoutData6).grabExcessHorizontalSpace = false;
-		layoutData6.verticalAlignment = GridData.CENTER;
-		layoutData6.horizontalAlignment = GridData.FILL;
-		final GridData layoutData7 = new GridData();
-		(layoutData7).grabExcessHorizontalSpace = false;
-		layoutData7.verticalAlignment = GridData.CENTER;
-		layoutData7.horizontalAlignment = GridData.FILL;
-		final GridData layoutData8 = new GridData();
-		(layoutData8).grabExcessHorizontalSpace = false;
-		layoutData8.verticalAlignment = GridData.CENTER;
-		layoutData8.horizontalAlignment = GridData.FILL;
-		final GridData layoutData9 = new GridData();
-		(layoutData9).grabExcessHorizontalSpace = false;
-		layoutData9.verticalAlignment = GridData.CENTER;
-		layoutData9.horizontalAlignment = GridData.FILL;
-		final GridData layoutData10 = new GridData();
-		(layoutData10).grabExcessHorizontalSpace = false;
-		layoutData10.verticalAlignment = GridData.CENTER;
-		layoutData10.horizontalAlignment = GridData.FILL;
-		final GridData layoutData11 = new GridData();
-		(layoutData11).grabExcessHorizontalSpace = false;
-		layoutData11.verticalAlignment = GridData.CENTER;
-		layoutData11.horizontalAlignment = GridData.FILL;
-		final GridData layoutData12 = new GridData();
-		(layoutData12).grabExcessHorizontalSpace = false;
-		layoutData12.verticalAlignment = GridData.CENTER;
-		layoutData12.horizontalAlignment = GridData.FILL;
-		final GridData layoutData13 = new GridData();
-		(layoutData13).grabExcessHorizontalSpace = false;
-		layoutData13.verticalAlignment = GridData.CENTER;
-		layoutData13.horizontalAlignment = GridData.FILL;
-		final GridData layoutData14 = new GridData();
-		(layoutData14).grabExcessHorizontalSpace = false;
-		layoutData14.verticalAlignment = GridData.CENTER;
-		layoutData14.horizontalAlignment = GridData.FILL;
-		final GridData layoutData15 = new GridData();
-		(layoutData15).grabExcessHorizontalSpace = false;
-		layoutData15.verticalAlignment = GridData.CENTER;
-		layoutData15.horizontalAlignment = GridData.FILL;
-		final GridData layoutData16 = new GridData();
-		(layoutData16).grabExcessHorizontalSpace = false;
-		layoutData16.verticalAlignment = GridData.CENTER;
-		layoutData16.horizontalAlignment = GridData.FILL;
-		final GridData layoutData17 = new GridData();
-		(layoutData17).grabExcessHorizontalSpace = false;
-		layoutData17.verticalAlignment = GridData.CENTER;
-		layoutData17.horizontalAlignment = GridData.FILL;
-		final GridData layoutData18 = new GridData();
-		(layoutData18).grabExcessHorizontalSpace = false;
-		layoutData18.verticalAlignment = GridData.CENTER;
-		layoutData18.horizontalAlignment = GridData.FILL;
-		final GridData layoutData19 = new GridData();
-		(layoutData19).grabExcessHorizontalSpace = false;
-		layoutData19.verticalAlignment = GridData.CENTER;
-		layoutData19.horizontalAlignment = GridData.FILL;
-		final GridData layoutData20 = new GridData();
-		(layoutData20).grabExcessHorizontalSpace = true;
-		layoutData20.verticalAlignment = GridData.CENTER;
-		layoutData20.horizontalAlignment = GridData.FILL;
-		final GridData layoutData21 = new GridData();
-		(layoutData21).horizontalAlignment = GridData.FILL;
-		layoutData21.verticalAlignment = GridData.CENTER;
-		layoutData21.widthHint = 30;
-		final GridData layoutData22 = new GridData();
-		(layoutData22).horizontalAlignment = GridData.FILL;
-		layoutData22.verticalAlignment = GridData.CENTER;
-		final GridData layoutData23 = new GridData();
-		(layoutData23).horizontalAlignment = GridData.FILL;
-		layoutData23.verticalAlignment = GridData.CENTER;
-		final GridData layoutData24 = new GridData();
-		(layoutData24).horizontalAlignment = GridData.FILL;
-		layoutData24.verticalAlignment = GridData.CENTER;
-		final GridData layoutData25 = new GridData();
-		(layoutData25).horizontalAlignment = GridData.FILL;
-		layoutData25.verticalAlignment = GridData.CENTER;
-		layoutData25.widthHint = 30;
-		final GridData layoutData26 = new GridData();
-		(layoutData26).horizontalAlignment = GridData.FILL;
-		layoutData26.verticalAlignment = GridData.CENTER;
-		final GridData layoutData27 = new GridData();
-		(layoutData27).horizontalAlignment = GridData.FILL;
-		layoutData27.verticalAlignment = GridData.CENTER;
-		final GridData layoutData28 = new GridData();
-		(layoutData28).horizontalSpan = 2;
-		layoutData28.verticalAlignment = GridData.CENTER;
-		layoutData28.horizontalAlignment = GridData.FILL;
-		final GridData layoutData29 = new GridData();
-		(layoutData29).horizontalAlignment = GridData.FILL;
-		layoutData29.verticalAlignment = GridData.CENTER;
-		final GridData layoutData30 = new GridData();
-		(layoutData30).horizontalAlignment = GridData.FILL;
-		layoutData30.verticalAlignment = GridData.CENTER;
-		final GridData layoutData31 = new GridData();
-		(layoutData31).horizontalAlignment = GridData.FILL;
-		layoutData31.verticalAlignment = GridData.CENTER;
-		final GridData layoutData32 = new GridData();
-		(layoutData32).horizontalAlignment = GridData.FILL;
-		layoutData32.verticalAlignment = GridData.CENTER;
-		final GridData layoutData33 = new GridData();
-		(layoutData33).horizontalAlignment = GridData.FILL;
-		layoutData33.verticalAlignment = GridData.CENTER;
-		final GridData layoutData34 = new GridData();
-		(layoutData34).horizontalAlignment = GridData.FILL;
-		layoutData34.verticalAlignment = GridData.CENTER;
-		final GridData layoutData36 = new GridData();
-		(layoutData36).horizontalAlignment = GridData.FILL;
-		layoutData36.verticalAlignment = GridData.CENTER;
-		final GridData layoutData37 = new GridData();
-		layoutData37.grabExcessHorizontalSpace = true;
-		(layoutData37).horizontalAlignment = GridData.FILL;
-		layoutData37.verticalAlignment = GridData.CENTER;
-		final GridData layoutData38 = new GridData();
-		layoutData38.grabExcessHorizontalSpace = true;
-		(layoutData38).horizontalAlignment = GridData.FILL;
-		layoutData38.verticalAlignment = GridData.CENTER;
-		final GridData layoutData39 = new GridData();
-		(layoutData39).horizontalAlignment = GridData.FILL;
-		layoutData39.verticalAlignment = GridData.CENTER;
-		final GridData layoutData40 = new GridData();
-		(layoutData40).horizontalAlignment = GridData.FILL;
-		layoutData40.grabExcessHorizontalSpace = false;
-		layoutData40.verticalAlignment = GridData.CENTER;
-
 		keyMapTabComp = new Composite(this.tabFolder, SWT.NONE);
 		keyMapTabComp.setFont(f);
-		GridLayout l = new GridLayout();
-		l.marginWidth = 0;
-		l.marginHeight = 0;
+		GridLayout l = new GridLayout(1, false);
+		l.marginWidth = 12;
+		l.marginHeight = 10;
+		l.verticalSpacing = 10;
 		keyMapTabComp.setLayout(l);
 
 		keyMapControllerComp = new Composite(keyMapTabComp, SWT.NONE);
 		keyMapControllerComp.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
-		l = new GridLayout();
-		l.numColumns = 6;
+		l = new GridLayout(4, false);
+		l.marginWidth = 0;
+		l.marginHeight = 0;
+		l.horizontalSpacing = 8;
 		keyMapControllerComp.setLayout(l);
 
-		Composite keyMapBindsComp = new Composite(keyMapTabComp, SWT.NONE);
-		final GridLayout layout = new GridLayout();
-		keyMapBindsComp.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
+		CLabel controllerLabel = new CLabel(this.keyMapControllerComp, SWT.NONE);
+		controllerLabel.setText(UILocale.get("OPTION_KEYMAP_CONTROLLER", "Controller:"));
+		controllerLabel.setLayoutData(new GridData(GridData.FILL, GridData.CENTER, false, false));
+		this.createControllerSelector();
 
 		VerifyListener verify = new VerifyListener() {
 			@Override
@@ -1209,215 +1080,74 @@ public final class Property implements IProperty, SelectionListener {
 			}
 		};
 
-		layout.numColumns = 4;
-		keyMapBindsComp.setLayout(layout);
-		
-		CLabel controllerLabel = new CLabel(this.keyMapControllerComp, SWT.NONE);
-		controllerLabel.setText(UILocale.get("OPTION_KEYMAP_CONTROLLER", "Controller:"));
-		controllerLabel.setLayoutData(layoutData);
-		
-		this.createControllerSelector();
-		
-		CLabel leftSoftKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(leftSoftKeyLabel).setText(UILocale.get("OPTION_KEYMAP_LSK", "LeftSoftKey:"));
-		leftSoftKeyLabel.setLayoutData(layoutData38);
-		
-		(this.leftSoftKeyBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.leftSoftKeyBinding.setLayoutData(layoutData20);
-		this.leftSoftKeyBinding.setText(KeyMapping.get(17));
-		this.leftSoftKeyBinding.addKeyListener(new KeyBindListener(leftSoftKeyBinding, 17));
-		leftSoftKeyBinding.addVerifyListener(verify);
-		
-		CLabel rightSoftKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(rightSoftKeyLabel).setText(UILocale.get("OPTION_KEYMAP_RSK", "RightSoftKey:"));
-		rightSoftKeyLabel.setLayoutData(layoutData37);
-		
-		(this.rightSoftKeyBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.rightSoftKeyBinding.setLayoutData(layoutData2);
-		this.rightSoftKeyBinding.setText(KeyMapping.get(18));
-		this.rightSoftKeyBinding.addKeyListener(new KeyBindListener(rightSoftKeyBinding, 18));
-		rightSoftKeyBinding.addVerifyListener(verify);
-		
-		CLabel num1Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num1Label).setText(UILocale.get("OPTION_KEYMAP_NUM_1", "Num_1:"));
-		num1Label.setLayoutData(layoutData40);
-		
-		(this.num1Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num1Binding.setLayoutData(layoutData16);
-		this.num1Binding.setText(KeyMapping.get(1));
-		this.num1Binding.addKeyListener(new KeyBindListener(num1Binding, 1));
-		num1Binding.addVerifyListener(verify);
-		
-		CLabel num2Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num2Label).setText(UILocale.get("OPTION_KEYMAP_NUM_2", "Num_2:"));
-		num2Label.setLayoutData(layoutData32);
-		
-		(this.num2Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num2Binding.setLayoutData(layoutData5);
-		this.num2Binding.setText(KeyMapping.get(2));
-		this.num2Binding.addKeyListener(new KeyBindListener(num2Binding, 2));
-		num2Binding.addVerifyListener(verify);
-		
-		CLabel num3Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num3Label).setText(UILocale.get("OPTION_KEYMAP_NUM_3", "Num_3:"));
-		num3Label.setLayoutData(layoutData31);
-		
-		(this.num3Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num3Binding.setLayoutData(layoutData15);
-		this.num3Binding.setText(KeyMapping.get(3));
-		this.num3Binding.addKeyListener(new KeyBindListener(num3Binding, 3));
-		num3Binding.addVerifyListener(verify);
-		
-		CLabel num4Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num4Label).setText(UILocale.get("OPTION_KEYMAP_NUM_4", "Num_4:"));
-		num4Label.setLayoutData(layoutData27);
-		
-		(this.num4Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num4Binding.setLayoutData(layoutData6);
-		this.num4Binding.setText(KeyMapping.get(4));
-		this.num4Binding.addKeyListener(new KeyBindListener(num4Binding, 4));
-		num4Binding.addVerifyListener(verify);
-		
-		CLabel num5Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num5Label).setText(UILocale.get("OPTION_KEYMAP_NUM_5", "Num_5:"));
-		num5Label.setLayoutData(layoutData25);
-		
-		(this.num5Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num5Binding.setLayoutData(layoutData14);
-		this.num5Binding.setText(KeyMapping.get(5));
-		this.num5Binding.addKeyListener(new KeyBindListener(num5Binding, 5));
-		num5Binding.addVerifyListener(verify);
-		
-		CLabel num6Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num6Label).setText(UILocale.get("OPTION_KEYMAP_NUM_6", "Num_6:"));
-		num6Label.setLayoutData(layoutData26);
-		
-		(this.num6Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num6Binding.setLayoutData(layoutData7);
-		this.num6Binding.setText(KeyMapping.get(6));
-		this.num6Binding.addKeyListener(new KeyBindListener(num6Binding, 6));
-		num6Binding.addVerifyListener(verify);
-		
-		CLabel num7Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num7Label).setText(UILocale.get("OPTION_KEYMAP_NUM_7", "Num_7:"));
-		num7Label.setLayoutData(layoutData24);
-		
-		(this.num7Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num7Binding.setLayoutData(layoutData13);
-		this.num7Binding.setText(KeyMapping.get(7));
-		this.num7Binding.addKeyListener(new KeyBindListener(num7Binding, 7));
-		num7Binding.addVerifyListener(verify);
-		
-		CLabel num8Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num8Label).setText(UILocale.get("OPTION_KEYMAP_NUM_8", "Num_8:"));
-		num8Label.setLayoutData(layoutData23);
-		
-		(this.num8Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num8Binding.setLayoutData(layoutData8);
-		this.num8Binding.setText(KeyMapping.get(8));
-		this.num8Binding.addKeyListener(new KeyBindListener(num8Binding, 8));
-		num8Binding.addVerifyListener(verify);
-		
-		CLabel num9Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num9Label).setText(UILocale.get("OPTION_KEYMAP_NUM_9", "Num_9:"));
-		num9Label.setLayoutData(layoutData21);
-		
-		(this.num9Binding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.num9Binding.setLayoutData(layoutData12);
-		this.num9Binding.setText(KeyMapping.get(9));
-		this.num9Binding.addKeyListener(new KeyBindListener(num9Binding, 9));
-		num9Binding.addVerifyListener(verify);
-		
-		CLabel num0Label = new CLabel(keyMapBindsComp, SWT.NONE);
-		(num0Label).setText(UILocale.get("OPTION_KEYMAP_NUM_0", "Num_0:"));
-		num0Label.setLayoutData(layoutData22);
-		
-		this.num0Binding = new Text(keyMapBindsComp, SWT.BORDER);
-		num0Binding.setEditable(true);
-		this.num0Binding.setLayoutData(layoutData9);
-		this.num0Binding.setText(KeyMapping.get(0));
-		this.num0Binding.addKeyListener(new KeyBindListener(num0Binding, 0));
-		num0Binding.addVerifyListener(verify);
-		
-		CLabel starKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(starKeyLabel).setText(UILocale.get("OPTION_KEYMAP_KEY_*", "Key *:"));
-		starKeyLabel.setLayoutData(layoutData30);
-		
-		(this.starBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.starBinding.setLayoutData(layoutData11);
-		this.starBinding.setText(KeyMapping.get(10));
-		this.starBinding.addKeyListener(new KeyBindListener(starBinding, 10));
-		starBinding.addVerifyListener(verify);
-		
-		CLabel poundKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(poundKeyLabel).setText(UILocale.get("OPTION_KEYMAP_KEY_#", "Key #:"));
-		poundKeyLabel.setLayoutData(layoutData29);
-		
-		(this.poundBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.poundBinding.setLayoutData(layoutData10);
-		this.poundBinding.setText(KeyMapping.get(11));
-		this.poundBinding.addKeyListener(new KeyBindListener(poundBinding, 11));
-		poundBinding.addVerifyListener(verify);
-		
-		CLabel leftKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(leftKeyLabel).setText(UILocale.get("OPTION_KEYMAP_PAD_LEFT", "Pad_Left:"));
-		
-		(this.leftBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.leftBinding.setLayoutData(layoutData19);
-		this.leftBinding.setText(KeyMapping.get(14));
-		this.leftBinding.addKeyListener(new KeyBindListener(leftBinding, 14));
-		leftBinding.addVerifyListener(verify);
-		
-		CLabel rightKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(rightKeyLabel).setText(UILocale.get("OPTION_KEYMAP_PAD_RIGHT", "Pad_Right:"));
-		rightKeyLabel.setLayoutData(layoutData36);
-		
-		(this.rightBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.rightBinding.setLayoutData(layoutData3);
-		this.rightBinding.setText(KeyMapping.get(15));
-		this.rightBinding.addKeyListener(new KeyBindListener(rightBinding, 15));
-		rightBinding.addVerifyListener(verify);
-		
-		CLabel upKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(upKeyLabel).setText(UILocale.get("OPTION_KEYMAP_PAD_UP", "Pad_Up:"));
-		upKeyLabel.setLayoutData(layoutData34);
-		
-		(this.upBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.upBinding.setLayoutData(layoutData18);
-		this.upBinding.setText(KeyMapping.get(12));
-		this.upBinding.addKeyListener(new KeyBindListener(upBinding, 12));
-		upBinding.addVerifyListener(verify);
-		
-		CLabel downKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(downKeyLabel).setText(UILocale.get("OPTION_KEYMAP_PAD_DOWN", "Pad_Down:"));
-		downKeyLabel.setLayoutData(layoutData33);
-		
-		(this.downBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.downBinding.setLayoutData(layoutData4);
-		this.downBinding.setText(KeyMapping.get(13));
-		this.downBinding.addKeyListener(new KeyBindListener(downBinding, 13));
-		downBinding.addVerifyListener(verify);
-		
-		CLabel fireKeyLabel = new CLabel(keyMapBindsComp, SWT.NONE);
-		(fireKeyLabel).setText(UILocale.get("OPTION_KEYMAP_PAD_MIDDLE", "Pad_Middle:"));
-		fireKeyLabel.setLayoutData(layoutData39);
-		
-		(this.fireBinding = new Text(keyMapBindsComp, SWT.BORDER)).setEditable(true);
-		this.fireBinding.setLayoutData(layoutData17);
-		this.fireBinding.setText(KeyMapping.get(16));
-		this.fireBinding.addKeyListener(new KeyBindListener(fireBinding, 16));
-		fireBinding.addVerifyListener(verify);
-		
-		this.keyCacheCheck = new Button(keyMapBindsComp, SWT.CHECK);
-		keyCacheCheck .setText(UILocale.get("OPTION_KEYMAP_KEY_CACHE", "Enable Key Cache"));
-		this.keyCacheCheck.setLayoutData(layoutData28);
-		this.keyCacheCheck.setSelection(Settings.enableKeyCache);
+		Composite keyMapBindsComp = new Composite(keyMapTabComp, SWT.NONE);
+		keyMapBindsComp.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
+		GridLayout bindsLayout = new GridLayout(2, true);
+		bindsLayout.marginWidth = 0;
+		bindsLayout.marginHeight = 0;
+		bindsLayout.horizontalSpacing = 16;
+		bindsLayout.verticalSpacing = 0;
+		keyMapBindsComp.setLayout(bindsLayout);
+
+		Composite leftColumn = createBindingColumn(keyMapBindsComp);
+		Composite rightColumn = createBindingColumn(keyMapBindsComp);
+
+		this.leftSoftKeyBinding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_LSK", "LeftSoftKey:", 17);
+		this.rightSoftKeyBinding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_RSK", "RightSoftKey:", 18);
+		this.num1Binding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_NUM_1", "Num_1:", 1);
+		this.num2Binding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_NUM_2", "Num_2:", 2);
+		this.num3Binding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_NUM_3", "Num_3:", 3);
+		this.num4Binding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_NUM_4", "Num_4:", 4);
+		this.num5Binding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_NUM_5", "Num_5:", 5);
+		this.num6Binding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_NUM_6", "Num_6:", 6);
+		this.num7Binding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_NUM_7", "Num_7:", 7);
+		this.num8Binding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_NUM_8", "Num_8:", 8);
+		this.num9Binding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_NUM_9", "Num_9:", 9);
+		this.num0Binding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_NUM_0", "Num_0:", 0);
+		this.starBinding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_KEY_*", "Key *:", 10);
+		this.poundBinding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_KEY_#", "Key #:", 11);
+		this.leftBinding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_PAD_LEFT", "Pad_Left:", 14);
+		this.rightBinding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_PAD_RIGHT", "Pad_Right:", 15);
+		this.upBinding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_PAD_UP", "Pad_Up:", 12);
+		this.downBinding = createBindingField(rightColumn, verify, "OPTION_KEYMAP_PAD_DOWN", "Pad_Down:", 13);
+		this.fireBinding = createBindingField(leftColumn, verify, "OPTION_KEYMAP_PAD_MIDDLE", "Pad_Middle:", 16);
+
+		this.keyCacheCheck = new Button(rightColumn, SWT.CHECK);
+		keyCacheCheck.setText(UILocale.get("OPTION_KEYMAP_KEY_CACHE", "Enable Key Cache"));
+		GridData keyCacheData = new GridData(GridData.FILL, GridData.CENTER, true, false, 2, 1);
+		keyCacheData.verticalIndent = 6;
+		keyCacheCheck.setLayoutData(keyCacheData);
+		keyCacheCheck.setSelection(Settings.enableKeyCache);
 		this.cacheKeyboardBindings();
+	}
+
+	private static Composite createBindingColumn(Composite parent) {
+		Composite column = new Composite(parent, SWT.NONE);
+		GridLayout layout = new GridLayout(2, false);
+		layout.marginWidth = 0;
+		layout.marginHeight = 0;
+		layout.horizontalSpacing = 8;
+		layout.verticalSpacing = 6;
+		column.setLayout(layout);
+		column.setLayoutData(new GridData(GridData.FILL_BOTH));
+		return column;
+	}
+
+	private static Text createBindingField(Composite parent, VerifyListener verify, String localeKey, String defaultText, int keyIndex) {
+		CLabel label = new CLabel(parent, SWT.NONE);
+		label.setText(UILocale.get(localeKey, defaultText));
+		label.setLayoutData(new GridData(GridData.FILL, GridData.CENTER, false, false));
+		Text text = new Text(parent, SWT.BORDER);
+		text.setEditable(true);
+		text.setLayoutData(new GridData(GridData.FILL, GridData.CENTER, true, false));
+		text.setText(KeyMapping.get(keyIndex));
+		text.addKeyListener(new KeyBindListener(text, keyIndex));
+		text.addVerifyListener(verify);
+		return text;
 	}
 
 	private void createControllerSelector() {
 		final GridData layoutData = new GridData();
-		(layoutData).horizontalSpan = 2;
 		layoutData.verticalAlignment = GridData.CENTER;
 		layoutData.grabExcessHorizontalSpace = true;
 		layoutData.horizontalAlignment = GridData.FILL;
