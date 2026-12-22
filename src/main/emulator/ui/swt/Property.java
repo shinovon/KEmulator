@@ -274,7 +274,7 @@ public final class Property implements IProperty, SelectionListener {
 		Point parentLocation = parent.getLocation();
 		Point parentSize = parent.getSize();
 		Point settingsSize = this.settingsShell.getSize();
-		Rectangle monitorArea = this.display.getPrimaryMonitor().getClientArea();
+		Rectangle monitorArea = parent.getMonitor().getClientArea();
 		int settingsX = parentLocation.x + ((parentSize.x - settingsSize.x) >> 1);
 		int settingsY = parentLocation.y + ((parentSize.y - settingsSize.y) >> 1);
 		settingsX = Math.max(monitorArea.x, Math.min(settingsX, monitorArea.x + monitorArea.width - settingsSize.x));
