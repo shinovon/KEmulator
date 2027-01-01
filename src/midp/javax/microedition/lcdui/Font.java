@@ -1,5 +1,6 @@
 package javax.microedition.lcdui;
 
+import com.nokia.mid.ui.DirectUtils;
 import emulator.AppSettings;
 import emulator.Emulator;
 import emulator.graphics2D.IFont;
@@ -26,7 +27,7 @@ public class Font {
 	public static final int FONT_STATIC_TEXT = 0;
 	public static final int FONT_INPUT_TEXT = 1;
 
-	public Font(final int face, final int style, final int size) {
+	public Font(final int face, int style, final int size) {
 		super();
 		this.face = face;
 		this.size = size;
@@ -47,11 +48,13 @@ public class Font {
 				break;
 			}
 		}
-		int filteredStyle;
-		if (((filteredStyle = this.style) & STYLE_UNDERLINED) != 0x0) {
-			filteredStyle &= 0xFFFFFFFB;
+		if ((style & STYLE_UNDERLINED) != 0x0) {
+			style &= ~STYLE_UNDERLINED;
 		}
-		this.font = Emulator.getEmulator().newFont(face, mappedSize, filteredStyle);
+		if ((style & DirectUtils.STYLE_LIGHT) != 0x0) {
+			style &= ~DirectUtils.STYLE_LIGHT;
+		}
+		this.font = Emulator.getEmulator().newFont(face, mappedSize, style);
 	}
 
 	private Font(int face, int size, int style, IFont impl)  {
@@ -133,11 +136,13 @@ public class Font {
 	}
 
 	public static Font _getNokiaUiFont(int face, int style, int height) {
-		int filteredStyle;
-		if (((filteredStyle = style) & 0x4) != 0x0) {
-			filteredStyle &= 0xFFFFFFFB;
+		if ((style & STYLE_UNDERLINED) != 0x0) {
+			style &= ~STYLE_UNDERLINED;
 		}
-		IFont font = Emulator.getEmulator().newCustomFont(face, height, filteredStyle, true);
+		if ((style & DirectUtils.STYLE_LIGHT) != 0x0) {
+			style &= ~DirectUtils.STYLE_LIGHT;
+		}
+		IFont font = Emulator.getEmulator().newCustomFont(face, height, style, true);
 		return new Font(face, style, Font.SIZE_MEDIUM, font);
 	}
 
@@ -153,14 +158,16 @@ public class Font {
 	}
 
 	public static Font getFont(String name, int style, int pixelSize) {
-		int filteredStyle;
-		if (((filteredStyle = style) & 0x4) != 0x0) {
-			filteredStyle &= 0xFFFFFFFB;
+		if ((style & STYLE_UNDERLINED) != 0x0) {
+			style &= ~STYLE_UNDERLINED;
+		}
+		if ((style & DirectUtils.STYLE_LIGHT) != 0x0) {
+			style &= ~DirectUtils.STYLE_LIGHT;
 		}
 		if (pixelSize <= 0) {
 			pixelSize = AppSettings.fontMediumSize;
 		}
-		IFont font = Emulator.getEmulator().newFont(name, pixelSize, filteredStyle);
+		IFont font = Emulator.getEmulator().newFont(name, pixelSize, style);
 		return new Font(FACE_SYSTEM, style, SIZE_MEDIUM, font);
 	}
 
@@ -170,14 +177,13 @@ public class Font {
 
 	public Font deriveFont(int style, int pixelSize) {
 		this.style = style;
-		int filteredStyle;
-		if (((filteredStyle = this.style) & 0x4) != 0x0) {
-			filteredStyle &= 0xFFFFFFFB;
+		if ((style & STYLE_UNDERLINED) != 0x0) {
+			style &= ~STYLE_UNDERLINED;
 		}
-		if (pixelSize <= 0) {
-			pixelSize = AppSettings.fontMediumSize;
+		if ((style & DirectUtils.STYLE_LIGHT) != 0x0) {
+			style &= ~DirectUtils.STYLE_LIGHT;
 		}
-		IFont font = Emulator.getEmulator().newCustomFont(face, pixelSize, filteredStyle, false);
+		IFont font = Emulator.getEmulator().newCustomFont(face, pixelSize, style, false);
 		return new Font(face, style, size, font);
 	}
 

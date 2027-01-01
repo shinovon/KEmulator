@@ -284,6 +284,28 @@ public class TextEditor extends CanvasItem {
 
 	public void setIndicatorVisibility(boolean b) {}
 
+	public void setIndicatorLocation(int paramInt1, int paramInt2) {}
+
+	public void setDefaultIndicators() {}
+
+	public int[] getIndicatorSize() {
+		return new int[] { 0, 0 };
+	}
+
+	public void setDisabledTouchInputModes(int paramInt) {}
+
+	public int getDisabledTouchInputModes() {
+		return 0;
+	}
+
+	public void setPreferredTouchMode(int paramInt) {}
+
+	public int getPreferredTouchMode() {
+		return 0;
+	}
+
+	public void setCaretXY(int paramInt1, int paramInt2) {}
+
 	TextEditor() {}
 
 	TextEditor(String text,

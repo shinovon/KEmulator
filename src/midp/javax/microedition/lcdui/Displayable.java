@@ -11,7 +11,7 @@ import emulator.ui.TargetedCommand;
 import java.util.Arrays;
 import java.util.Vector;
 
-public class Displayable {
+public abstract class Displayable {
 	public static final int X = 0;
 	public static final int Y = 1;
 	public static final int W = 2;

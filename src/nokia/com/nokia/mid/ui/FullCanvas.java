@@ -21,6 +21,10 @@ public abstract class FullCanvas extends Canvas {
 		super.setFullScreenMode(true);
 	}
 
+	public boolean getTransparency() {
+		return true;
+	}
+
 	public void addCommand(Command aCmd) throws IllegalStateException {
 		//throw new IllegalStateException("This method is not supported in com.nokia.mid.ui.FullCanvas");
 		super.addCommand(aCmd);
